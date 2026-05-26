@@ -89,6 +89,27 @@
           </div>
         </div>
 
+        <div class="growth-panel" aria-label="Otimização de recursos com software sob medida">
+          <div class="growth-header">
+            <span>Otimização de Recursos</span>
+            <strong>Maior Margem</strong>
+          </div>
+          <div class="growth-chart" aria-hidden="true">
+            <span class="chart-grid"></span>
+            <svg viewBox="0 0 320 160" role="img" focusable="false">
+              <path class="productivity-line" d="M18 126 C76 118, 108 93, 154 78 C204 62, 250 40, 304 24" />
+              <path class="cost-line" d="M18 36 C72 48, 112 68, 154 80 C206 96, 250 116, 304 132" />
+              <circle class="chart-dot productivity-dot" cx="304" cy="24" r="5" />
+              <circle class="chart-dot cost-dot" cx="304" cy="132" r="5" />
+            </svg>
+            <span class="chart-label label-productivity">Produtividade</span>
+            <span class="chart-label label-cost">Custos/Retrabalho</span>
+          </div>
+          <div class="growth-metrics">
+            <span><strong>Menos</strong> gargalos operacionais</span>
+            <span><strong>Mais</strong> foco no que importa</span>
+          </div>
+        </div>
       </section>
 
       <section class="section reveal" id="servicos">
@@ -227,8 +248,21 @@
     </main>
 
     <footer class="site-footer">
-      <span>© <span id="year"></span> Zentrix. Desenvolvimento de software sob medida.</span>
-      <a href="#inicio">Voltar ao topo</a>
+      <div class="footer-inner">
+        <a class="footer-logo" href="#inicio" aria-label="Zentrix - início">
+          <span class="brand-mark">
+            <img class="logo-dark" src="img/fundo preto.png" alt="" />
+            <img class="logo-light" src="img/fundo branco.png" alt="" />
+          </span>
+          <span>Zentrix</span>
+        </a>
+        <nav class="footer-nav" aria-label="Navegação do rodapé">
+          <a href="#servicos">Serviços</a>
+          <a href="#beneficios">Benefícios</a>
+          <a href="#contato">Contato</a>
+        </nav>
+        <span>© <span id="year"></span> Zentrix. Todos os direitos reservados.</span>
+      </div>
     </footer>
 
     <script src="script.js"></script>

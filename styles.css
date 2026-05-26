@@ -70,6 +70,55 @@ body {
   }
 }
 
+@keyframes lineDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes lineDrawLoop {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: 430;
+  }
+
+  28% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+
+  84% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+
+  88% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+
+  89% {
+    opacity: 0;
+    stroke-dashoffset: 430;
+  }
+
+  100% {
+    opacity: 1;
+    stroke-dashoffset: 430;
+  }
+}
+
+@keyframes metricFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
 .reveal {
   opacity: 1;
   transform: translateY(22px);
@@ -216,7 +265,10 @@ img {
 
 .hero {
   position: relative;
-  display: block;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.62fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
   min-height: auto;
   padding: clamp(3.6rem, 8vw, 6.4rem) 0 clamp(3rem, 6vw, 5rem);
 }
@@ -235,6 +287,10 @@ img {
 .hero-content {
   min-width: 0;
   max-width: 740px;
+}
+
+.hero .eyebrow {
+  font-size: 0.83rem;
 }
 
 .eyebrow {
@@ -362,6 +418,159 @@ h3 {
 
 .button.secondary {
   background: color-mix(in srgb, var(--surface) 88%, transparent);
+}
+
+.growth-panel {
+  position: relative;
+  min-height: 360px;
+  padding: 1.2rem;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--line) 82%, transparent);
+  border-radius: 8px;
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--surface) 92%, transparent), color-mix(in srgb, var(--surface-strong) 76%, transparent)),
+    var(--surface);
+  box-shadow: var(--shadow);
+  animation: metricFloat 5200ms ease-in-out infinite;
+}
+
+.growth-panel::before {
+  content: "";
+  position: absolute;
+  inset: -30% -20% auto auto;
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 20%, transparent), transparent 68%);
+  pointer-events: none;
+}
+
+.growth-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.growth-header span {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.growth-header strong {
+  color: var(--accent);
+  font-size: 1.15rem;
+  line-height: 1;
+  text-align: right;
+}
+
+.growth-chart {
+  position: relative;
+  height: 210px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--bg) 45%, transparent);
+}
+
+.chart-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 100% 52px, 64px 100%;
+  opacity: 0.38;
+}
+
+.growth-chart svg {
+  position: absolute;
+  inset: 1.45rem 1rem 1.2rem;
+  width: calc(100% - 2rem);
+  height: calc(100% - 2.65rem);
+  overflow: visible;
+}
+
+.productivity-line,
+.cost-line {
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 430;
+  stroke-dashoffset: 430;
+}
+
+.productivity-line {
+  stroke: var(--accent);
+  animation: lineDrawLoop 6s ease-in-out 260ms infinite;
+}
+
+.cost-line {
+  stroke: var(--accent-3);
+  opacity: 0.95;
+  animation: lineDrawLoop 6s ease-in-out 420ms infinite;
+}
+
+.chart-dot {
+  opacity: 0;
+  animation: fadeUp 420ms ease forwards;
+}
+
+.productivity-dot {
+  fill: var(--accent);
+  animation-delay: 1300ms;
+}
+
+.cost-dot {
+  fill: var(--accent-3);
+  animation-delay: 1300ms;
+}
+
+.chart-label {
+  position: absolute;
+  padding: 0.32rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--bg) 62%, transparent);
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.label-productivity {
+  top: 1rem;
+  right: 0.9rem;
+  color: var(--accent);
+}
+
+.label-cost {
+  right: 0.9rem;
+  bottom: 0.9rem;
+  color: var(--accent-3);
+}
+
+.growth-metrics {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin-top: 0.9rem;
+}
+
+.growth-metrics span {
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.growth-metrics strong {
+  display: block;
+  color: var(--text);
+  font-size: 1.1rem;
 }
 
 .section {
@@ -622,13 +831,61 @@ h3 {
 }
 
 .site-footer {
+  width: 100%;
+  margin-top: 2rem;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 96%, transparent);
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) auto minmax(260px, 1fr);
+  align-items: center;
+  gap: 1.5rem;
+  width: calc(100% - 3rem);
+  min-height: 76px;
+  margin: 0 auto;
+}
+
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--text);
+  font-weight: 800;
+}
+
+.footer-logo .brand-mark {
+  width: 32px;
+  height: 32px;
+}
+
+.footer-logo .brand-mark img {
+  width: 32px;
+  height: 32px;
+}
+
+.footer-nav {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1.4rem 0 2rem;
+  justify-content: center;
+  gap: clamp(0.85rem, 2vw, 1.4rem);
+}
+
+.footer-inner > span {
+  justify-self: end;
+}
+
+.footer-nav a,
+.footer-inner > span {
   color: var(--muted);
-  font-size: 0.92rem;
+}
+
+.footer-nav a:hover {
+  color: var(--text);
 }
 
 @media (max-width: 860px) {
@@ -649,6 +906,11 @@ h3 {
   .hero {
     min-height: auto;
     padding-top: 2.75rem;
+    grid-template-columns: 1fr;
+  }
+
+  .growth-panel {
+    display: none;
   }
 
   h1 {
@@ -677,8 +939,13 @@ h3 {
 
   .hero,
   .section,
-  .contact-section,
-  .site-footer {
+  .contact-section {
+    width: min(calc(100% - 2rem), 360px);
+    margin-left: 1rem;
+    margin-right: auto;
+  }
+
+  .footer-inner {
     width: min(calc(100% - 2rem), 360px);
     margin-left: 1rem;
     margin-right: auto;
@@ -852,9 +1119,21 @@ h3 {
     grid-template-columns: 1fr;
   }
 
-  .site-footer {
+  .footer-inner {
+    display: flex;
     align-items: flex-start;
     flex-direction: column;
+    width: min(calc(100% - 2rem), 360px);
+    min-height: auto;
+    padding: 1rem 0;
+  }
+
+  .footer-inner > span {
+    justify-self: auto;
+  }
+
+  .footer-nav {
+    gap: 1rem;
   }
 }
 
