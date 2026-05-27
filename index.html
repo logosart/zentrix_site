@@ -4,6 +4,17 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#05070a" />
+    <script>
+      if ("scrollRestoration" in history) {
+        history.scrollRestoration = "manual";
+      }
+
+      if (window.location.hash) {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+
+      window.scrollTo(0, 0);
+    </script>
     <title>Zentrix | Desenvolvimento de sistemas sob medida</title>
     <meta
       name="description"
@@ -237,7 +248,7 @@
           </p>
         </div>
         <div class="contact-actions">
-          <a class="button primary" href="https://wa.me/5500000000000?text=Ol%C3%A1%2C%20tenho%20interesse%20em%20desenvolver%20um%20sistema%20com%20a%20Zentrix." target="_blank" rel="noopener">
+          <a class="button primary" href="https://wa.me/5563984150215?text=Ol%C3%A1%2C%20tenho%20interesse%20em%20desenvolver%20um%20sistema%20com%20a%20Zentrix." target="_blank" rel="noopener">
             Chamar no WhatsApp
           </a>
           <a class="button secondary" href="mailto:contato@zentrix.com.br?subject=Contato%20pelo%20site%20Zentrix">

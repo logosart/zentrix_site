@@ -1,9 +1,20 @@
 (function () {
+  if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+  }
+
+  if (window.location.hash) {
+    history.replaceState(null, "", window.location.pathname + window.location.search);
+  }
+
+  window.scrollTo(0, 0);
+
   const root = document.documentElement;
   const toggle = document.querySelector(".theme-toggle");
   const year = document.querySelector("#year");
   const benefitItems = document.querySelectorAll(".benefit-item");
-  const revealItems = document.querySelectorAll(".reveal");
+  const revealTargets = document.querySelectorAll(".reveal, .card, .benefit-item, .steps article, .contact-section");
+  const revealItems = Array.from(revealTargets);
   const storageKey = "zentrix-theme";
 
   const savedTheme = localStorage.getItem(storageKey);
@@ -33,6 +44,24 @@
     });
   });
 
+  revealItems.forEach(function (item, index) {
+    item.classList.add("reveal-item");
+
+    if (item.matches(".steps article")) {
+      item.classList.add("step-reveal");
+      item.style.transitionDelay = `${Array.from(item.parentElement.children).indexOf(item) * 120}ms`;
+      return;
+    }
+
+    if (item.matches(".card")) {
+      item.classList.add("card-reveal");
+      item.style.transitionDelay = `${Array.from(item.parentElement.children).indexOf(item) * 110}ms`;
+      return;
+    }
+
+    item.style.transitionDelay = `${Math.min((index % 4) * 65, 195)}ms`;
+  });
+
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
       function (entries) {
@@ -43,7 +72,7 @@
           }
         });
       },
-      { rootMargin: "0px 0px -5% 0px", threshold: 0.01 }
+      { rootMargin: "0px 0px -12% 0px", threshold: 0.08 }
     );
 
     revealItems.forEach(function (item) {
@@ -56,4 +85,18 @@
   }
 
   year.textContent = new Date().getFullYear();
+
+  window.addEventListener("beforeunload", function () {
+    window.scrollTo(0, 0);
+  });
+
+  window.addEventListener("pageshow", function () {
+    window.scrollTo(0, 0);
+  });
+
+  window.addEventListener("load", function () {
+    window.requestAnimationFrame(function () {
+      window.scrollTo(0, 0);
+    });
+  });
 })();

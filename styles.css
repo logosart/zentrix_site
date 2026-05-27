@@ -10,6 +10,8 @@
   --accent-2: #4bb7ff;
   --accent-3: #f2b84b;
   --shadow: 0 24px 80px rgba(0, 0, 0, 0.38);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :root[data-theme="light"] {
@@ -119,14 +121,18 @@ body {
   }
 }
 
-.reveal {
-  opacity: 1;
-  transform: translateY(22px);
-  transition: transform 650ms ease;
+.reveal,
+.reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0) scale(0.992);
+  transition: opacity 820ms var(--ease-out), transform 820ms var(--ease-out);
+  will-change: opacity, transform;
 }
 
-.reveal.is-visible {
-  transform: translateY(0);
+.reveal.is-visible,
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 a {
@@ -222,7 +228,7 @@ img {
   cursor: pointer;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
   backdrop-filter: blur(12px);
-  transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
+  transition: transform 220ms var(--ease-soft), background 220ms var(--ease-soft), box-shadow 220ms var(--ease-soft);
 }
 
 .theme-toggle:hover {
@@ -362,7 +368,7 @@ h3 {
   color: var(--muted);
   font-size: 0.88rem;
   font-weight: 750;
-  transition: transform 180ms ease, border-color 180ms ease, color 180ms ease;
+  transition: transform 220ms var(--ease-soft), border-color 220ms var(--ease-soft), color 220ms var(--ease-soft);
 }
 
 .hero-points span:hover {
@@ -398,7 +404,7 @@ h3 {
   border-radius: 8px;
   font-weight: 800;
   line-height: 1.2;
-  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+  transition: transform 220ms var(--ease-soft), border-color 220ms var(--ease-soft), background 220ms var(--ease-soft), box-shadow 220ms var(--ease-soft);
 }
 
 .button:hover {
@@ -601,16 +607,51 @@ h3 {
 }
 
 .card {
+  position: relative;
   min-height: 220px;
   padding: 1.2rem;
-  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+  overflow: hidden;
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--surface) 96%, transparent), color-mix(in srgb, var(--surface-strong) 62%, transparent)),
+    var(--surface);
+  transition:
+    opacity 860ms var(--ease-out),
+    transform 860ms var(--ease-out),
+    border-color 280ms var(--ease-soft),
+    background 280ms var(--ease-soft),
+    box-shadow 280ms var(--ease-soft);
 }
 
-.card:hover,
-.steps article:hover {
-  transform: translateY(-4px);
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-2), var(--accent));
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: opacity 520ms var(--ease-out), transform 820ms var(--ease-out);
+}
+
+.card.card-reveal {
+  transform: translate3d(0, 30px, 0) scale(0.978);
+}
+
+.card.card-reveal.is-visible {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.card.card-reveal.is-visible::before {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.card:hover {
+  transform: translate3d(0, -4px, 0) scale(1);
   border-color: color-mix(in srgb, var(--accent) 38%, var(--line));
   background: color-mix(in srgb, var(--surface-strong) 88%, transparent);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.16);
 }
 
 .card-icon {
@@ -618,6 +659,12 @@ h3 {
   margin-bottom: 1.7rem;
   color: var(--accent-2);
   font-weight: 900;
+  transition: transform 320ms var(--ease-soft), color 320ms var(--ease-soft);
+}
+
+.card:hover .card-icon {
+  transform: translateY(-2px);
+  color: var(--accent);
 }
 
 .card p,
@@ -656,7 +703,7 @@ h3 {
   background:
     linear-gradient(135deg, color-mix(in srgb, var(--surface) 92%, transparent), color-mix(in srgb, var(--surface-strong) 70%, transparent)),
     var(--surface);
-  transition: border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+  transition: border-color 260ms var(--ease-soft), background 260ms var(--ease-soft), box-shadow 260ms var(--ease-soft);
 }
 
 .benefit-item::before {
@@ -666,7 +713,7 @@ h3 {
   width: 3px;
   background: linear-gradient(180deg, var(--accent), var(--accent-2));
   opacity: 0;
-  transition: opacity 180ms ease;
+  transition: opacity 260ms var(--ease-soft);
 }
 
 .benefit-item:hover,
@@ -726,7 +773,7 @@ h3 {
   border: 1px solid color-mix(in srgb, var(--line) 58%, transparent);
   border-radius: 999px;
   background: color-mix(in srgb, var(--bg) 38%, transparent);
-  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+  transition: border-color 240ms var(--ease-soft), background 240ms var(--ease-soft), transform 240ms var(--ease-soft);
 }
 
 .benefit-trigger:hover .benefit-plus {
@@ -750,7 +797,7 @@ h3 {
   border-right: 2px solid var(--accent);
   border-bottom: 2px solid var(--accent);
   transform: translate(-50%, -62%) rotate(45deg);
-  transition: transform 180ms ease;
+  transition: transform 240ms var(--ease-soft);
 }
 
 .benefit-plus::after {
@@ -764,7 +811,7 @@ h3 {
 .benefit-content {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 240ms ease;
+  transition: grid-template-rows 320ms var(--ease-soft);
 }
 
 .benefit-content > p {
@@ -790,9 +837,41 @@ h3 {
 }
 
 .steps article {
+  position: relative;
   min-height: 205px;
   padding: 1.1rem;
-  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+  overflow: hidden;
+  transition:
+    opacity 900ms var(--ease-out),
+    transform 900ms var(--ease-out),
+    border-color 280ms var(--ease-soft),
+    background 280ms var(--ease-soft),
+    box-shadow 280ms var(--ease-soft);
+}
+
+.steps article::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: opacity 520ms var(--ease-out), transform 820ms var(--ease-out);
+}
+
+.steps article.step-reveal {
+  transform: translate3d(0, 34px, 0) scale(0.975);
+}
+
+.steps article.step-reveal.is-visible {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.steps article.step-reveal.is-visible::before {
+  opacity: 1;
+  transform: scaleX(1);
 }
 
 .steps span {
@@ -805,6 +884,19 @@ h3 {
   background: color-mix(in srgb, var(--accent) 18%, var(--surface));
   color: var(--accent);
   font-weight: 900;
+  transition: transform 320ms var(--ease-soft), background 320ms var(--ease-soft);
+}
+
+.steps article:hover {
+  transform: translate3d(0, -4px, 0) scale(1);
+  border-color: color-mix(in srgb, var(--accent) 38%, var(--line));
+  background: color-mix(in srgb, var(--surface-strong) 88%, transparent);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.22);
+}
+
+.steps article:hover span {
+  transform: translateY(-2px);
+  background: color-mix(in srgb, var(--accent) 26%, var(--surface));
 }
 
 .contact-section {
@@ -1147,8 +1239,10 @@ h3 {
     transition-duration: 0.01ms !important;
   }
 
-  .reveal {
+  .reveal,
+  .reveal-item {
     opacity: 1;
+    filter: none;
     transform: none;
   }
 }
