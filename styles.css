@@ -121,6 +121,18 @@ body {
   }
 }
 
+@keyframes linktreeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .reveal,
 .reveal-item {
   opacity: 0;
@@ -920,6 +932,85 @@ h3 {
 .contact-actions {
   justify-content: flex-end;
   margin-top: 0;
+}
+
+.linktree-body {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 2rem 1rem;
+  background: var(--bg);
+}
+
+.linktree-page {
+  width: min(100%, 390px);
+  text-align: center;
+}
+
+.linktree-logo {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.linktree-page h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.linktree-page p {
+  max-width: 310px;
+  margin: 0.45rem auto 1.35rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.linktree-list {
+  display: grid;
+  gap: 0.72rem;
+}
+
+.linktree-list a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.75rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--line) 88%, transparent);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 800;
+  opacity: 0;
+  animation: linktreeIn 520ms var(--ease-out) forwards;
+  transition: transform 180ms var(--ease-soft), border-color 180ms var(--ease-soft), background 180ms var(--ease-soft);
+}
+
+.linktree-list a:nth-child(1) {
+  animation-delay: 80ms;
+}
+
+.linktree-list a:nth-child(2) {
+  animation-delay: 160ms;
+}
+
+.linktree-list a:nth-child(3) {
+  animation-delay: 240ms;
+}
+
+.linktree-list a:nth-child(4) {
+  animation-delay: 320ms;
+}
+
+.linktree-list a:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  background: var(--surface-strong);
 }
 
 .site-footer {
