@@ -16,7 +16,7 @@ Site estático institucional para a Zentrix, com tema escuro por padrão, altern
 Troque estes valores pelos dados reais:
 
 - WhatsApp: procure por `5500000000000` e `5563984150215` no `index.html` e `contato.html`.
-- E-mail: procure por `contato@zentrix.com.br` e `socio@zentrix.com.br` no `index.html` e `contato.html`.
+- E-mail: procure por `zentrixdigital.dev@gmail.com` no `index.html` e `contato.html`.
 - Domínio: procure por `https://www.zentrix.com.br/` no `index.html`, `robots.txt` e `sitemap.xml`.
 
 Depois disso, basta hospedar os arquivos em qualquer serviço de site estático.
