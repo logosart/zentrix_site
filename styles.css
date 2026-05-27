@@ -933,22 +933,25 @@ h3 {
 }
 
 .linktree-body {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   min-height: 100vh;
   min-height: 100dvh;
-  padding: 2rem 1rem;
+  margin: 0;
+  padding: 0 1rem;
+  overflow-x: hidden;
   background: var(--bg);
 }
 
-.linktree-page {
-  width: min(100%, 390px);
+.linktree-body .linktree-card {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  width: min(390px, 100%);
   margin: 0 auto;
+  padding: clamp(4.5rem, 14vh, 7rem) 0 2rem;
   text-align: center;
 }
 
-.linktree-logo {
+.linktree-body .linktree-logo {
   width: 76px;
   height: 76px;
   margin: 0 auto 0.8rem;
@@ -957,12 +960,14 @@ h3 {
   object-fit: cover;
 }
 
-.linktree-page h1 {
+.linktree-body .linktree-card h1 {
+  width: 100%;
   margin: 0;
   font-size: 1.6rem;
+  text-align: center;
 }
 
-.linktree-page p {
+.linktree-body .linktree-card p {
   max-width: 310px;
   margin: 0.45rem auto 1.35rem;
   color: var(--muted);
@@ -970,12 +975,13 @@ h3 {
   line-height: 1.45;
 }
 
-.linktree-list {
+.linktree-body .linktree-list {
   display: grid;
+  width: 100%;
   gap: 0.72rem;
 }
 
-.linktree-list a {
+.linktree-body .linktree-list a {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -991,23 +997,23 @@ h3 {
   transition: transform 180ms var(--ease-soft), border-color 180ms var(--ease-soft), background 180ms var(--ease-soft);
 }
 
-.linktree-list a:nth-child(1) {
+.linktree-body .linktree-list a:nth-child(1) {
   animation-delay: 80ms;
 }
 
-.linktree-list a:nth-child(2) {
+.linktree-body .linktree-list a:nth-child(2) {
   animation-delay: 160ms;
 }
 
-.linktree-list a:nth-child(3) {
+.linktree-body .linktree-list a:nth-child(3) {
   animation-delay: 240ms;
 }
 
-.linktree-list a:nth-child(4) {
+.linktree-body .linktree-list a:nth-child(4) {
   animation-delay: 320ms;
 }
 
-.linktree-list a:hover {
+.linktree-body .linktree-list a:hover {
   transform: translateY(-2px);
   border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
   background: var(--surface-strong);
@@ -1120,45 +1126,34 @@ h3 {
       var(--bg);
   }
 
-  .linktree-body {
-    display: block;
-    min-height: 100dvh;
-    overflow-x: hidden;
-    padding: max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
-  }
-
-  .linktree-page {
+  .linktree-body .linktree-card {
     width: 100%;
-    max-width: 360px;
-    margin-left: 0;
-    margin-right: auto;
-    padding: 0;
-    padding-top: clamp(5rem, 18vh, 8rem);
-    transform: none;
+    max-width: 300px;
+    padding-top: clamp(4.5rem, 15vh, 6.5rem);
   }
 
-  .linktree-logo {
+  .linktree-body .linktree-logo {
     width: 60px;
     height: 60px;
     margin-bottom: 0.65rem;
   }
 
-  .linktree-page h1 {
+  .linktree-body .linktree-card h1 {
     font-size: 1.35rem;
   }
 
-  .linktree-page p {
+  .linktree-body .linktree-card p {
     max-width: 300px;
     margin: 0.35rem auto 1.05rem;
     font-size: 0.88rem;
     line-height: 1.4;
   }
 
-  .linktree-list {
+  .linktree-body .linktree-list {
     gap: 0.58rem;
   }
 
-  .linktree-list a {
+  .linktree-body .linktree-list a {
     min-height: 43px;
     padding: 0.66rem 0.85rem;
     font-size: 0.9rem;
