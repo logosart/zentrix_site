@@ -5,7 +5,7 @@ Site estático institucional para a Zentrix, com tema escuro por padrão, altern
 ## Arquivos principais
 
 - `index.html`: conteúdo da página, metatags de SEO e links de contato.
-- `contato.html`: página estilo Linktree com contatos separados.
+- `contato/index.html`: página estilo Linktree com contatos separados, acessível em `/contato`.
 - `styles.css`: layout responsivo e temas claro/escuro.
 - `script.js`: alternância de tema e ano automático no rodapé.
 - `robots.txt` e `sitemap.xml`: arquivos auxiliares para indexação.
@@ -15,8 +15,8 @@ Site estático institucional para a Zentrix, com tema escuro por padrão, altern
 
 Troque estes valores pelos dados reais:
 
-- WhatsApp: procure por `5500000000000` e `5563984150215` no `index.html` e `contato.html`.
-- E-mail: procure por `zentrixdigital.dev@gmail.com` no `index.html` e `contato.html`.
+- WhatsApp: procure por `5500000000000` e `5563984150215` no `index.html` e `contato/index.html`.
+- E-mail: procure por `zentrixdigital.dev@gmail.com` no `index.html` e `contato/index.html`.
 - Domínio: procure por `https://www.zentrix.com.br/` no `index.html`, `robots.txt` e `sitemap.xml`.
 
 Depois disso, basta hospedar os arquivos em qualquer serviço de site estático.
