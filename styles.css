@@ -1888,3 +1888,144 @@ h3 {
     transform: none;
   }
 }
+
+/* ============================================================
+   Intro / Welcome screen (mobile)
+   Réplica da animação de abertura do site de seguros (Wix):
+   - painel de marca entra com scaleX a partir do centro
+   - logo sobe + aparece
+   - brilho varre o logo enquanto carrega
+   - saída: logo some e o painel recolhe revelando o site
+   ============================================================ */
+#welcome-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  overflow: hidden;
+  background: #05070a;
+}
+
+#welcome-screen-background {
+  position: absolute;
+  inset: 0;
+  transform: scaleX(0);
+  transform-origin: 50% 50%;
+  background:
+    radial-gradient(120% 90% at 50% 30%, rgba(255, 255, 255, 0.18), transparent 60%),
+    linear-gradient(135deg, #18d6a3 0%, #0fb98c 55%, #0c9c77 100%);
+}
+
+#welcome-screen-foreground {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+#welcome-screen-logo {
+  position: relative;
+  width: min(70vw, 280px);
+  aspect-ratio: 3 / 2;
+  opacity: 0;
+  transform: translateY(60px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#welcome-screen-logo-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* --- estados (alternados via JS) --- */
+#welcome-screen.is-bg-intro #welcome-screen-background {
+  animation: ws-bg-intro 900ms both cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+#welcome-screen.is-logo-intro #welcome-screen-foreground {
+  display: flex;
+}
+
+#welcome-screen.is-logo-intro #welcome-screen-logo {
+  animation: ws-logo-intro 900ms both cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+#welcome-screen.is-loop #welcome-screen-foreground {
+  display: flex;
+}
+
+#welcome-screen.is-loop #welcome-screen-logo {
+  opacity: 1;
+  transform: none;
+  animation: ws-logo-breathe 2600ms ease-in-out infinite;
+}
+
+#welcome-screen.is-outro {
+  background: transparent;
+}
+
+#welcome-screen.is-outro #welcome-screen-foreground {
+  display: flex;
+}
+
+#welcome-screen.is-outro #welcome-screen-logo {
+  opacity: 1;
+  transform: none;
+  animation: ws-logo-outro 300ms both ease;
+}
+
+#welcome-screen.is-outro #welcome-screen-background {
+  transform: scaleX(1);
+  animation: ws-bg-outro 700ms both cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+@keyframes ws-bg-intro {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+
+@keyframes ws-bg-outro {
+  0% { transform: scaleX(1); }
+  100% { transform: scaleX(0); }
+}
+
+@keyframes ws-logo-intro {
+  0% { opacity: 0; transform: translateY(60px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ws-logo-outro {
+  0% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-12px) scale(0.96); }
+}
+
+@keyframes ws-logo-breathe {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.82; transform: scale(0.97); }
+}
+
+/* trava rolagem enquanto a intro está visível */
+html.ws-lock,
+body.ws-lock {
+  overflow: hidden;
+}
+
+/* pula a intro: revisitas na mesma sessão, desktop ou movimento reduzido */
+.ws-skip #welcome-screen {
+  display: none !important;
+}
+
+@media (min-width: 769px) {
+  #welcome-screen {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #welcome-screen {
+    display: none;
+  }
+}

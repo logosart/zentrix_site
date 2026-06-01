@@ -9,6 +9,59 @@
 
   window.scrollTo(0, 0);
 
+  // ---- Intro / Welcome screen (mobile) ----
+  (function intro() {
+    const el = document.getElementById("welcome-screen");
+    const docEl = document.documentElement;
+    if (!el) return;
+    if (docEl.classList.contains("ws-skip")) {
+      el.remove();
+      return;
+    }
+
+    const START = performance.now();
+    const MIN_SHOW = 2100; // tempo mínimo de exibição da intro
+    const loaded = document.readyState === "complete";
+
+    docEl.classList.add("ws-lock");
+    document.body.classList.add("ws-lock");
+
+    // 1) logo sobe e aparece (logo após o painel começar a entrar)
+    setTimeout(function () {
+      el.classList.add("is-logo-intro");
+    }, 360);
+
+    // 2) brilho em loop enquanto o restante da página carrega
+    setTimeout(function () {
+      el.classList.remove("is-logo-intro");
+      el.classList.add("is-loop");
+    }, 1260);
+
+    function finish() {
+      if (el.dataset.done) return;
+      el.dataset.done = "1";
+      el.classList.remove("is-bg-intro", "is-logo-intro", "is-loop");
+      el.classList.add("is-outro");
+      setTimeout(function () {
+        el.remove();
+        docEl.classList.remove("ws-lock");
+        document.body.classList.remove("ws-lock");
+      }, 760);
+    }
+
+    function maybeFinish() {
+      const waited = performance.now() - START;
+      setTimeout(finish, Math.max(0, MIN_SHOW - waited));
+    }
+
+    if (loaded) {
+      maybeFinish();
+    } else {
+      window.addEventListener("load", maybeFinish, { once: true });
+      setTimeout(finish, 6000); // rede de segurança
+    }
+  })();
+
   const root = document.documentElement;
   const toggle = document.querySelector(".theme-toggle");
   const year = document.querySelector("#year");

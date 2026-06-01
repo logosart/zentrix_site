@@ -42,6 +42,26 @@
     <link rel="icon" type="image/png" href="img/fundo preto.png" />
     <link rel="stylesheet" href="styles.css" />
 
+    <script>
+      (function () {
+        try {
+          var skip =
+            !window.matchMedia("(max-width: 768px)").matches ||
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (skip) document.documentElement.classList.add("ws-skip");
+        } catch (e) {
+          document.documentElement.classList.add("ws-skip");
+        }
+      })();
+    </script>
+    <noscript>
+      <style>
+        #welcome-screen {
+          display: none !important;
+        }
+      </style>
+    </noscript>
+
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -56,6 +76,15 @@
     </script>
   </head>
   <body>
+    <div id="welcome-screen" class="is-bg-intro" role="presentation" aria-hidden="true">
+      <div id="welcome-screen-background"></div>
+      <div id="welcome-screen-foreground">
+        <div id="welcome-screen-logo">
+          <img id="welcome-screen-logo-image" src="img/logo-zentrix.png" alt="" />
+        </div>
+      </div>
+    </div>
+
     <header class="site-header" aria-label="Cabeçalho">
       <a class="brand" href="#inicio" aria-label="Zentrix - início">
         <span class="brand-mark">

@@ -1,6 +1,7 @@
 # Agentes / skills do Claude e similares
 .agents/
 .claude/
+.playwright-mcp/
 skills-lock.json
 
 # Sistema operacional
