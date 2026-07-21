@@ -20,7 +20,7 @@
     }
 
     const START = performance.now();
-    const MIN_SHOW = 2100; // tempo mínimo de exibição da intro
+    const MIN_SHOW = 1200; // mantém a assinatura visual sem bloquear o conteúdo por 2,1 s
     const loaded = document.readyState === "complete";
 
     docEl.classList.add("ws-lock");
@@ -35,7 +35,7 @@
     setTimeout(function () {
       el.classList.remove("is-logo-intro");
       el.classList.add("is-loop");
-    }, 1260);
+    }, 900);
 
     function finish() {
       if (el.dataset.done) return;
@@ -46,7 +46,7 @@
         el.remove();
         docEl.classList.remove("ws-lock");
         document.body.classList.remove("ws-lock");
-      }, 760);
+      }, 620);
     }
 
     function maybeFinish() {
@@ -69,7 +69,7 @@
   const revealTargets = document.querySelectorAll(".reveal, .card, .benefit-item, .steps article, .contact-section");
   const revealItems = Array.from(revealTargets);
   const animatedItems = document.querySelectorAll(
-    ".zx-tile--chart, .productivity-line, .cost-line, .status-dot, .linktree-halo, .linktree-ring, .status-indicator"
+    ".zx-tile--chart, .productivity-line, .cost-line, .status-dot, .avatar-halo, .avatar-ring"
   );
   const storageKey = "zentrix-theme";
 

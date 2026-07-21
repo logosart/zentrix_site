@@ -250,11 +250,11 @@ img {
   height: 34px;
   border: 0;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  background: color-mix(in srgb, var(--surface) 94%, var(--bg));
   color: var(--text);
   cursor: pointer;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
-  backdrop-filter: blur(12px);
+  backdrop-filter: none;
   transition: transform 220ms var(--ease-soft), background 220ms var(--ease-soft), box-shadow 220ms var(--ease-soft);
 }
 
@@ -1000,13 +1000,13 @@ h3 {
     radial-gradient(circle at 18% 12%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 38%),
     radial-gradient(circle at 82% 20%, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent 42%),
     radial-gradient(circle at 50% 96%, color-mix(in srgb, var(--accent-3) 14%, transparent), transparent 46%);
-  filter: blur(8px);
+  filter: none;
   opacity: 0.85;
 }
 
 :root[data-theme="light"] .linktree-aurora {
   opacity: 0.55;
-  filter: blur(12px);
+  filter: none;
 }
 
 .linktree-grid {
@@ -1048,9 +1048,9 @@ h3 {
   margin-bottom: clamp(1.5rem, 4vh, 2.2rem);
   border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--line));
   border-radius: 999px;
-  background: color-mix(in srgb, var(--surface) 70%, transparent);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: color-mix(in srgb, var(--surface) 94%, var(--bg));
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   color: color-mix(in srgb, var(--text) 92%, transparent);
   font-size: 0.72rem;
   font-weight: 700;
@@ -1092,7 +1092,7 @@ h3 {
   inset: -22%;
   border-radius: 999px;
   background: radial-gradient(circle, color-mix(in srgb, var(--accent) 38%, transparent), transparent 62%);
-  filter: blur(12px);
+  filter: none;
   opacity: 0.85;
   animation: haloFloat 5400ms ease-in-out infinite;
 }
@@ -2094,7 +2094,7 @@ body.ws-lock {
      forçava uma repintura grande em cada frame da animacao. */
   filter: none;
   opacity: var(--aura-opacity);
-  will-change: transform;
+  will-change: auto;
 }
 
 .bg-aura-1 {
@@ -2103,7 +2103,7 @@ body.ws-lock {
   top: -16vw;
   left: -10vw;
   background: radial-gradient(circle, var(--glow-1), transparent 70%);
-  animation: auraDrift1 24s ease-in-out infinite;
+  transform: translate3d(2vw, 1vw, 0) scale(1.04);
 }
 
 .bg-aura-2 {
@@ -2112,7 +2112,7 @@ body.ws-lock {
   top: -8vw;
   right: -12vw;
   background: radial-gradient(circle, var(--glow-2), transparent 70%);
-  animation: auraDrift2 30s ease-in-out infinite;
+  transform: translate3d(-2vw, 1vw, 0) scale(1.05);
 }
 
 .bg-noise {
@@ -2310,9 +2310,8 @@ body.ws-lock {
 .productivity-line,
 .cost-line,
 .status-dot,
-.linktree-halo,
-.linktree-ring,
-.status-indicator {
+.avatar-halo,
+.avatar-ring {
   animation-play-state: paused;
 }
 
@@ -2320,9 +2319,8 @@ body.ws-lock {
 .productivity-line.is-motion-visible,
 .cost-line.is-motion-visible,
 .status-dot.is-motion-visible,
-.linktree-halo.is-motion-visible,
-.linktree-ring.is-motion-visible,
-.status-indicator.is-motion-visible {
+.avatar-halo.is-motion-visible,
+.avatar-ring.is-motion-visible {
   animation-play-state: running;
 }
 
@@ -2339,6 +2337,35 @@ html.page-hidden *::after {
   .zx-footer {
     content-visibility: auto;
     contain-intrinsic-size: auto 720px;
+  }
+}
+
+/* Em telas de toque, movimento permanente de fundo quase não é percebido,
+   mas disputa recursos com a rolagem. Entradas e interações continuam ativas. */
+@media (hover: none), (pointer: coarse) {
+  .bg-noise,
+  .linktree-noise {
+    display: none;
+  }
+
+  .zx-tile--chart,
+  .avatar-halo,
+  .avatar-ring {
+    animation: none;
+  }
+
+  .productivity-line {
+    animation: lineDraw 900ms var(--ease-out) 180ms forwards;
+  }
+
+  .cost-line {
+    animation: lineDraw 900ms var(--ease-out) 300ms forwards;
+  }
+
+  .zx-card:hover,
+  .zx-stat:hover,
+  .button:hover {
+    transform: none;
   }
 }
 
@@ -2379,9 +2406,9 @@ html.page-hidden *::after {
   padding: 0.55rem 0.6rem 0.55rem 1.05rem;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--bg) 70%, transparent);
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  background: color-mix(in srgb, var(--bg) 94%, var(--surface));
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   box-shadow: 0 12px 34px rgba(0, 0, 0, 0.28);
 }
 
