@@ -68,6 +68,9 @@
   const benefitItems = document.querySelectorAll(".benefit-item");
   const revealTargets = document.querySelectorAll(".reveal, .card, .benefit-item, .steps article, .contact-section");
   const revealItems = Array.from(revealTargets);
+  const animatedItems = document.querySelectorAll(
+    ".zx-tile--chart, .productivity-line, .cost-line, .status-dot, .linktree-halo, .linktree-ring, .status-indicator"
+  );
   const storageKey = "zentrix-theme";
 
   const savedTheme = localStorage.getItem(storageKey);
@@ -136,6 +139,31 @@
       item.classList.add("is-visible");
     });
   }
+
+  // Animacoes decorativas infinitas so trabalham enquanto estao na tela.
+  // Isso preserva o efeito e evita composicao/GPU nas secoes invisiveis.
+  if ("IntersectionObserver" in window) {
+    const motionObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          entry.target.classList.toggle("is-motion-visible", entry.isIntersecting);
+        });
+      },
+      { rootMargin: "120px 0px" }
+    );
+
+    animatedItems.forEach(function (item) {
+      motionObserver.observe(item);
+    });
+  } else {
+    animatedItems.forEach(function (item) {
+      item.classList.add("is-motion-visible");
+    });
+  }
+
+  document.addEventListener("visibilitychange", function () {
+    root.classList.toggle("page-hidden", document.hidden);
+  });
 
   year.textContent = new Date().getFullYear();
 

@@ -159,6 +159,7 @@ body {
 .reveal-item.is-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
+  will-change: auto;
 }
 
 a {
@@ -2089,7 +2090,9 @@ body.ws-lock {
 .bg-aura {
   position: absolute;
   border-radius: 50%;
-  filter: blur(90px);
+  /* O proprio gradiente cria a difusao; blur em uma camada de 50vw
+     forçava uma repintura grande em cada frame da animacao. */
+  filter: none;
   opacity: var(--aura-opacity);
   will-change: transform;
 }
@@ -2294,12 +2297,49 @@ body.ws-lock {
 /* --- Ajustes mobile da atmosfera --- */
 @media (max-width: 768px) {
   .bg-aura {
-    filter: blur(70px);
+    filter: none;
     opacity: calc(var(--aura-opacity) * 0.85);
   }
 
   .bg-aura-1 { width: 80vw; height: 80vw; }
   .bg-aura-2 { width: 75vw; height: 75vw; }
+}
+
+/* Trabalho fora da viewport nao deve consumir CPU/GPU. */
+.zx-tile--chart,
+.productivity-line,
+.cost-line,
+.status-dot,
+.linktree-halo,
+.linktree-ring,
+.status-indicator {
+  animation-play-state: paused;
+}
+
+.zx-tile--chart.is-motion-visible,
+.productivity-line.is-motion-visible,
+.cost-line.is-motion-visible,
+.status-dot.is-motion-visible,
+.linktree-halo.is-motion-visible,
+.linktree-ring.is-motion-visible,
+.status-indicator.is-motion-visible {
+  animation-play-state: running;
+}
+
+html.page-hidden *,
+html.page-hidden *::before,
+html.page-hidden *::after {
+  animation-play-state: paused !important;
+}
+
+/* As secoes abaixo da dobra mantem layout e estilo, mas so sao pintadas
+   quando se aproximam da viewport. */
+@supports (content-visibility: auto) {
+  .zx-section,
+  .zx-footer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 720px;
+  }
 }
 
 /* ============================================================
