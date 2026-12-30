@@ -40,7 +40,6 @@
   function iniciarCamadas() {
     const cena = $("#cena");
     if (!cena) return;
-    const iso = $(".iso", cena);
     const placas = $$(".pl", cena);
     const botoes = $$(".cam button");
 
@@ -54,9 +53,8 @@
         placa.style.setProperty("--z", `${z}px`);
         placa.style.setProperty("--g", `${vao}px`);
         placa.style.setProperty("--so", i ? (longe ? 0.13 : 0.3) : 0.4);
-        placa.style.setProperty("--b", longe ? "34px" : "18px");
       });
-      iso.style.top = `${50 + z * 0.052}%`;
+      cena.style.setProperty("--d", (z * 0.00052).toFixed(4));
     }
 
     function escolher(n) {
@@ -65,11 +63,11 @@
     }
 
     botoes.forEach((b) => b.addEventListener("click", () => escolher(Number(b.dataset.p))));
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return escolher(3);
-    arrumar(3, true);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return escolher(4);
+    arrumar(4, true);
     let mexeu = false;
     botoes.forEach((b) => b.addEventListener("click", () => (mexeu = true)));
-    setTimeout(() => mexeu || escolher(3), 450);
+    setTimeout(() => mexeu || escolher(4), 450);
   }
 
   // Processo: acende os passos e aproxima as peças do logo conforme a rolagem.
