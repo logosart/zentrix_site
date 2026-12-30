@@ -1,183 +1,213 @@
 (function () {
-  if ("scrollRestoration" in history) {
-    history.scrollRestoration = "manual";
-  }
+  "use strict";
 
-  if (window.location.hash) {
-    history.replaceState(null, "", window.location.pathname + window.location.search);
-  }
+  const $ = (seletor, base) => (base || document).querySelector(seletor);
+  const $$ = (seletor, base) => Array.from((base || document).querySelectorAll(seletor));
 
-  window.scrollTo(0, 0);
+  $$("[data-ano]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
-  // ---- Intro / Welcome screen (mobile) ----
-  (function intro() {
-    const el = document.getElementById("welcome-screen");
-    const docEl = document.documentElement;
-    if (!el) return;
-    if (docEl.classList.contains("ws-skip")) {
-      el.remove();
-      return;
+  iniciarMenu();
+  iniciarCamadas();
+  iniciarDemos();
+  iniciarAbas();
+  iniciarRecado();
+
+  function iniciarMenu() {
+    const botao = $(".menu-botao");
+    const menu = $("#menu");
+    if (!botao || !menu) return;
+
+    function alternar(aberto) {
+      menu.classList.toggle("aberto", aberto);
+      botao.setAttribute("aria-expanded", String(aberto));
+      botao.textContent = aberto ? "Fechar" : "Menu";
     }
 
-    const START = performance.now();
-    const MIN_SHOW = 1200; // mantém a assinatura visual sem bloquear o conteúdo por 2,1 s
-    const loaded = document.readyState === "complete";
-
-    docEl.classList.add("ws-lock");
-    document.body.classList.add("ws-lock");
-
-    // 1) logo sobe e aparece (logo após o painel começar a entrar)
-    setTimeout(function () {
-      el.classList.add("is-logo-intro");
-    }, 360);
-
-    // 2) brilho em loop enquanto o restante da página carrega
-    setTimeout(function () {
-      el.classList.remove("is-logo-intro");
-      el.classList.add("is-loop");
-    }, 900);
-
-    function finish() {
-      if (el.dataset.done) return;
-      el.dataset.done = "1";
-      el.classList.remove("is-bg-intro", "is-logo-intro", "is-loop");
-      el.classList.add("is-outro");
-      setTimeout(function () {
-        el.remove();
-        docEl.classList.remove("ws-lock");
-        document.body.classList.remove("ws-lock");
-      }, 620);
-    }
-
-    function maybeFinish() {
-      const waited = performance.now() - START;
-      setTimeout(finish, Math.max(0, MIN_SHOW - waited));
-    }
-
-    if (loaded) {
-      maybeFinish();
-    } else {
-      window.addEventListener("load", maybeFinish, { once: true });
-      setTimeout(finish, 6000); // rede de segurança
-    }
-  })();
-
-  const root = document.documentElement;
-  const toggle = document.querySelector(".theme-toggle");
-  const year = document.querySelector("#year");
-  const benefitItems = document.querySelectorAll(".benefit-item");
-  const revealTargets = document.querySelectorAll(".reveal, .card, .benefit-item, .steps article, .contact-section");
-  const revealItems = Array.from(revealTargets);
-  const animatedItems = document.querySelectorAll(
-    ".zx-tile--chart, .productivity-line, .cost-line, .status-dot, .avatar-halo, .avatar-ring"
-  );
-  const storageKey = "zentrix-theme";
-
-  const savedTheme = localStorage.getItem(storageKey);
-  const initialTheme = savedTheme === "light" || savedTheme === "dark" ? savedTheme : "dark";
-
-  function applyTheme(theme) {
-    root.dataset.theme = theme;
-    toggle.setAttribute("aria-pressed", String(theme === "light"));
-    toggle.setAttribute("aria-label", theme === "light" ? "Ativar tema escuro" : "Ativar tema claro");
-    localStorage.setItem(storageKey, theme);
-  }
-
-  applyTheme(initialTheme);
-
-  toggle.addEventListener("click", function () {
-    applyTheme(root.dataset.theme === "light" ? "dark" : "light");
-  });
-
-  benefitItems.forEach(function (item) {
-    const trigger = item.querySelector(".benefit-trigger");
-
-    trigger.addEventListener("click", function () {
-      const willOpen = !item.classList.contains("is-open");
-
-      item.classList.toggle("is-open", willOpen);
-      trigger.setAttribute("aria-expanded", String(willOpen));
+    botao.addEventListener("click", () => alternar(!menu.classList.contains("aberto")));
+    menu.addEventListener("click", (e) => {
+      if (e.target.closest("a")) alternar(false);
     });
-  });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && menu.classList.contains("aberto")) {
+        alternar(false);
+        botao.focus();
+      }
+    });
+  }
 
-  revealItems.forEach(function (item, index) {
-    item.classList.add("reveal-item");
+  // Abertura: separa a camada escolhida no objeto isométrico.
+  function iniciarCamadas() {
+    const cena = $("#cena");
+    if (!cena) return;
+    const iso = $(".iso", cena);
+    const placas = $$(".pl", cena);
+    const botoes = $$(".cam button");
 
-    if (item.matches(".steps article")) {
-      item.classList.add("step-reveal");
-      item.style.transitionDelay = `${Array.from(item.parentElement.children).indexOf(item) * 120}ms`;
-      return;
+    function arrumar(escolhida, junto) {
+      let z = 0;
+      placas.forEach((placa, i) => {
+        const acima = i === escolhida; // a placa logo acima da escolhida se afasta
+        const vao = i === 0 ? 2 : junto ? 28 : acima ? 250 : escolhida === 4 ? 92 : 44;
+        const longe = vao > 200;
+        if (i) z += 25 + vao;
+        placa.style.setProperty("--z", `${z}px`);
+        placa.style.setProperty("--g", `${vao}px`);
+        placa.style.setProperty("--so", i ? (longe ? 0.13 : 0.3) : 0.4);
+        placa.style.setProperty("--b", longe ? "34px" : "18px");
+      });
+      iso.style.top = `${50 + z * 0.052}%`;
     }
 
-    if (item.matches(".card")) {
-      item.classList.add("card-reveal");
-      item.style.transitionDelay = `${Array.from(item.parentElement.children).indexOf(item) * 110}ms`;
-      return;
+    function escolher(n) {
+      botoes.forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.p) === n)));
+      arrumar(n, false);
     }
 
-    item.style.transitionDelay = `${Math.min((index % 4) * 65, 195)}ms`;
-  });
+    botoes.forEach((b) => b.addEventListener("click", () => escolher(Number(b.dataset.p))));
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return escolher(3);
+    arrumar(3, true);
+    let mexeu = false;
+    botoes.forEach((b) => b.addEventListener("click", () => (mexeu = true)));
+    setTimeout(() => mexeu || escolher(3), 450);
+  }
 
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: "0px 0px -12% 0px", threshold: 0.08 }
+  // Demonstrações por setor: tudo acontece no navegador, com dados fictícios.
+  function iniciarDemos() {
+    const compra = $("[data-compra]");
+    if (!compra) return;
+    const plural = (n, um, varios) => (n === 1 ? um : varios);
+
+    $$("[data-repor]").forEach((b) => {
+      b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", () => {
+        const incluir = b.getAttribute("aria-pressed") === "false";
+        b.setAttribute("aria-pressed", String(incluir));
+        b.firstChild.textContent = incluir ? "Na lista" : "Repor";
+        const n = $$('[data-repor][aria-pressed="true"]').length;
+        compra.textContent = n;
+        $("[data-compra-rotulo]").textContent = plural(n, "item na lista de compra", "itens na lista de compra");
+      });
+    });
+
+    const colunas = $$(".kanban .col");
+    $$("[data-avancar]").forEach((b) =>
+      b.addEventListener("click", () => {
+        const cartao = b.closest(".cartao");
+        const destino = colunas[colunas.indexOf(b.closest(".col")) + 1];
+        $(".cartoes", destino).prepend(cartao);
+        cartao.classList.remove("chegou");
+        void cartao.offsetWidth; // reinicia a animação
+        cartao.classList.add("chegou");
+        $("[data-kanban-aviso]").textContent = `${$("b", cartao).textContent}: ${$("h4", destino).textContent.toLowerCase()}`;
+        if (destino === colunas[colunas.length - 1]) {
+          b.remove();
+          cartao.tabIndex = -1;
+          cartao.focus({ preventScroll: true });
+        } else b.focus({ preventScroll: true });
+      })
     );
 
-    revealItems.forEach(function (item) {
-      observer.observe(item);
-    });
-  } else {
-    revealItems.forEach(function (item) {
-      item.classList.add("is-visible");
-    });
-  }
-
-  // Animacoes decorativas infinitas so trabalham enquanto estao na tela.
-  // Isso preserva o efeito e evita composicao/GPU nas secoes invisiveis.
-  if ("IntersectionObserver" in window) {
-    const motionObserver = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          entry.target.classList.toggle("is-motion-visible", entry.isIntersecting);
-        });
-      },
-      { rootMargin: "120px 0px" }
+    $$("[data-confirmar]").forEach((b) =>
+      b.addEventListener("click", () => {
+        const horario = b.closest(".con");
+        horario.classList.remove("pend");
+        b.remove();
+        horario.tabIndex = -1;
+        horario.focus({ preventScroll: true });
+        const n = $$(".con.pend").length;
+        $("[data-pendentes]").textContent = n || "";
+        $("[data-pendentes-rotulo]").textContent = n ? plural(n, "horário a confirmar", "horários a confirmar") : "Todos confirmados";
+      })
     );
 
-    animatedItems.forEach(function (item) {
-      motionObserver.observe(item);
-    });
-  } else {
-    animatedItems.forEach(function (item) {
-      item.classList.add("is-motion-visible");
-    });
+    const ordens = $$("[data-ordem]");
+    ordens.forEach((b) =>
+      b.addEventListener("click", () => {
+        ordens.forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+        $("[data-ordem-det]").textContent = b.dataset.ordem;
+      })
+    );
   }
 
-  document.addEventListener("visibilitychange", function () {
-    root.classList.toggle("page-hidden", document.hidden);
-  });
+  // Sem JavaScript, os quatro painéis aparecem em sequência.
+  function iniciarAbas() {
+    const base = $("[data-abas]");
+    if (!base) return;
+    const lista = $(".abas", base);
+    const abas = $$("button", lista);
+    const paineis = abas.map((aba) => document.getElementById(aba.getAttribute("aria-controls")));
 
-  year.textContent = new Date().getFullYear();
-
-  window.addEventListener("beforeunload", function () {
-    window.scrollTo(0, 0);
-  });
-
-  window.addEventListener("pageshow", function () {
-    window.scrollTo(0, 0);
-  });
-
-  window.addEventListener("load", function () {
-    window.requestAnimationFrame(function () {
-      window.scrollTo(0, 0);
+    lista.setAttribute("role", "tablist");
+    abas.forEach((aba, i) => {
+      aba.setAttribute("role", "tab");
+      paineis[i].setAttribute("role", "tabpanel");
+      paineis[i].setAttribute("aria-labelledby", aba.id);
+      paineis[i].tabIndex = 0;
+      aba.addEventListener("click", () => ativar(i));
+      aba.addEventListener("keydown", (e) => {
+        const ultimo = abas.length - 1;
+        const destino = {
+          ArrowRight: i === ultimo ? 0 : i + 1,
+          ArrowDown: i === ultimo ? 0 : i + 1,
+          ArrowLeft: i === 0 ? ultimo : i - 1,
+          ArrowUp: i === 0 ? ultimo : i - 1,
+          Home: 0,
+          End: ultimo,
+        }[e.key];
+        if (destino === undefined) return;
+        e.preventDefault();
+        ativar(destino);
+        abas[destino].focus();
+      });
     });
-  });
+
+    function ativar(indice) {
+      abas.forEach((aba, i) => {
+        aba.setAttribute("aria-selected", String(i === indice));
+        aba.tabIndex = i === indice ? 0 : -1;
+        paineis[i].hidden = i !== indice;
+      });
+    }
+    ativar(0);
+  }
+
+  function iniciarRecado() {
+    const form = $("#recado");
+    if (!form) return;
+    const texto = $("#r-texto");
+    const nome = $("#r-nome");
+    const empresa = $("#r-empresa");
+    const erro = $("#r-erro");
+    form.noValidate = true;
+
+    function montar() {
+      const recado = texto.value.trim();
+      if (!recado) {
+        erro.textContent = "Conte o que você quer construir ou melhorar. Uma frase já basta.";
+        texto.setAttribute("aria-invalid", "true");
+        texto.focus();
+        return null;
+      }
+      const quem = [nome.value.trim(), empresa.value.trim()].filter(Boolean).join(", ");
+      return `Olá! Vim pelo site da Zentrix.\n\n${recado}${quem ? `\n\n${quem}` : ""}`;
+    }
+
+    texto.addEventListener("input", () => {
+      erro.textContent = "";
+      texto.removeAttribute("aria-invalid");
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const mensagem = montar();
+      if (mensagem) window.open(`${form.action}?text=${encodeURIComponent(mensagem)}`, "_blank", "noopener");
+    });
+
+    $("#r-email").addEventListener("click", () => {
+      const mensagem = montar();
+      if (!mensagem) return;
+      const corpo = encodeURIComponent(mensagem.replace(/\n/g, "\r\n"));
+      window.location.href = `mailto:zentrixdigital.dev@gmail.com?subject=${encodeURIComponent("Contato pelo site Zentrix")}&body=${corpo}`;
+    });
+  }
 })();

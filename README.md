@@ -1,22 +1,25 @@
-# Site Zentrix
+# Site Zentrix Digital
 
-Site estático institucional para a Zentrix, com tema escuro por padrão, alternância para tema claro, CTAs para WhatsApp/e-mail e estrutura básica de SEO.
+Site estático (HTML, CSS e JavaScript, sem build nem dependências) publicado em https://zentrixdigital.com.br.
 
-## Arquivos principais
+## Arquivos
 
-- `index.html`: conteúdo da página, metatags de SEO e links de contato.
-- `contato/index.html`: página estilo Linktree com contatos separados, acessível em `/contato`.
-- `styles.css`: layout responsivo e temas claro/escuro.
-- `script.js`: alternância de tema e ano automático no rodapé.
-- `robots.txt` e `sitemap.xml`: arquivos auxiliares para indexação.
-- `img/`: logos usadas no site.
+- `index.html`: página principal.
+- `contato/index.html`: página curta de canais, em `/contato`, para usar em bio e cartão.
+- `styles.css`: estilos das duas páginas. As cores gerais ficam em `:root`; as de cada camada (integrações, automações, sistemas, sites) ficam em `.p1` a `.p4`.
+- `script.js`: menu do celular, camadas da abertura, demonstrações por setor e formulário.
+- `escultura.js`: logo em 3D da seção Processo e da página de contato (WebGL2). Onde não houver suporte, aparece o logo em SVG.
+- `fonts/`: fonte Funnel Display (licença OFL) hospedada no próprio site.
+- `img/`: logos e a imagem de compartilhamento (`og.jpg`).
+- `robots.txt` e `sitemap.xml`: indexação.
 
-## Antes de publicar
+## Onde trocar os contatos
 
-Troque estes valores pelos dados reais:
+- WhatsApp: `5563984150215` (principal, também no `action` do formulário) e `5563999995997`, em `index.html` e `contato/index.html`. O número escrito na tela e o `telephone` do JSON-LD mudam junto.
+- E-mail: `zentrixdigital.dev@gmail.com`, em `index.html`, `contato/index.html` e `script.js`.
 
-- WhatsApp: procure por `5500000000000` e `5563984150215` no `index.html` e `contato/index.html`.
-- E-mail: procure por `zentrixdigital.dev@gmail.com` no `index.html` e `contato/index.html`.
-- Domínio: procure por `https://www.zentrix.com.br/` no `index.html`, `robots.txt` e `sitemap.xml`.
+O formulário não grava nada: ele monta a mensagem e abre o WhatsApp ou o programa de e-mail do visitante.
 
-Depois disso, basta hospedar os arquivos em qualquer serviço de site estático.
+## Rodar localmente
+
+`npx serve .` ou qualquer servidor de arquivos estáticos.

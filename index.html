@@ -3,401 +3,300 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#05070a" />
-    <script>
-      if ("scrollRestoration" in history) {
-        history.scrollRestoration = "manual";
-      }
-
-      if (window.location.hash) {
-        history.replaceState(null, "", window.location.pathname + window.location.search);
-      }
-
-      window.scrollTo(0, 0);
-    </script>
-    <title>Zentrix | Desenvolvimento de sistemas sob medida</title>
-    <meta
-      name="description"
-      content="A Zentrix cria sistemas sob medida, automações, sites e soluções digitais para empresas que querem organizar processos, vender melhor e ganhar produtividade."
-    />
-    <meta
-      name="keywords"
-      content="desenvolvimento de software, sistema sob medida, automação de processos, criação de sistemas, software para empresas, sistemas web, sites profissionais"
-    />
-    <meta name="author" content="Zentrix" />
+    <meta name="theme-color" content="#dde2e4" />
+    <title>Zentrix Digital | Sistemas personalizados, automações e integrações</title>
+    <meta name="description" content="A Zentrix projeta e desenvolve sistemas personalizados, automações, integrações, sites e portais para empresas que querem operar e crescer com tecnologia própria." />
+    <meta name="author" content="Zentrix Digital" />
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://www.zentrix.com.br/" />
+    <link rel="canonical" href="https://zentrixdigital.com.br/" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
-    <meta property="og:title" content="Zentrix | Desenvolvimento de sistemas sob medida" />
-    <meta
-      property="og:description"
-      content="Sistemas, automações e soluções digitais para empresas que querem melhorar seus processos e crescer com tecnologia."
-    />
-    <meta property="og:image" content="img/fundo preto.png" />
-    <meta property="og:url" content="https://www.zentrix.com.br/" />
+    <meta property="og:site_name" content="Zentrix Digital" />
+    <meta property="og:title" content="Estratégia e engenharia para conectar toda a sua empresa" />
+    <meta property="og:description" content="Sistemas personalizados, automações, integrações, sites e portais." />
+    <meta property="og:url" content="https://zentrixdigital.com.br/" />
+    <meta property="og:image" content="https://zentrixdigital.com.br/img/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Zentrix: estratégia e engenharia para conectar toda a sua empresa" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="icon" type="image/png" href="img/fundo-preto-256.png" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
-      rel="stylesheet"
-    />
-
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="256x256" href="img/fundo-preto-256.png" />
+    <link rel="apple-touch-icon" href="img/fundo-preto-256.png" />
+    <link rel="preload" href="fonts/funnel-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
-
-    <script>
-      // Decide antes da primeira pintura se a intro mobile deve aparecer.
-      (function () {
-        try {
-          var skip =
-            !window.matchMedia("(max-width: 768px)").matches ||
-            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          if (skip) document.documentElement.classList.add("ws-skip");
-        } catch (e) {
-          document.documentElement.classList.add("ws-skip");
-        }
-      })();
-    </script>
-    <noscript>
-      <style>
-        #welcome-screen {
-          display: none !important;
-        }
-      </style>
-    </noscript>
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="script.js" defer></script>
+    <script src="escultura.js" defer></script>
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "ProfessionalService",
-        "name": "Zentrix",
-        "description": "Desenvolvimento de sistemas sob medida, automações e soluções digitais para empresas.",
-        "areaServed": "Brasil",
-        "url": "https://www.zentrix.com.br/",
-        "logo": "https://www.zentrix.com.br/img/fundo preto.png",
-        "sameAs": []
+        "name": "Zentrix Digital",
+        "alternateName": "Zentrix",
+        "description": "Desenvolvimento de sistemas personalizados, automações, integrações, sites e portais para empresas.",
+        "areaServed": "BR",
+        "url": "https://zentrixdigital.com.br/",
+        "logo": "https://zentrixdigital.com.br/img/fundo-branco-256.png",
+        "image": "https://zentrixdigital.com.br/img/og.jpg",
+        "email": "zentrixdigital.dev@gmail.com",
+        "telephone": "+55 63 98415-0215"
       }
     </script>
   </head>
   <body>
-    <div id="welcome-screen" class="is-bg-intro" role="presentation" aria-hidden="true">
-      <div id="welcome-screen-background"></div>
-      <div id="welcome-screen-foreground">
-        <div id="welcome-screen-logo">
-          <img id="welcome-screen-logo-image" src="img/logo-zentrix.png" alt="" width="612" height="408" decoding="async" />
-        </div>
-      </div>
-    </div>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <svg class="sprite" aria-hidden="true" focusable="false">
+      <symbol id="m" viewBox="222 89 164 131"><path class="topo-z" d="M250 89h136l-17 20.5H233z" /><path d="M301 123h19.5L258 199h127l-17 20.5H222zM338 121h24l-55 66h-24z" /></symbol>
+      <symbol id="n" viewBox="104 255 402 44"><path fill="none" stroke="currentColor" stroke-width="6.4" d="M106 259h36l-33 36h36M170 259h38M170 276h34M170 295h38M236.5 298v-38l38 35v-39M302 259h41M322 259v39M370 298v-39h27q9 0 9 9v3q0 9-9 9h-27M391 280l13 18M439 256v42M468 256l35 42M502 256l-35 42" /></symbol>
+      <symbol id="lam" viewBox="0 0 120 74"><path fill="var(--a)" d="M60 1l59 30-59 30L1 31z" /><path fill="var(--b)" d="M1 31l59 30v12L1 43z" /><path fill="var(--c)" d="M119 31L60 61v12l59-30z" /></symbol>
+    </svg>
 
-    <div class="bg-fx" aria-hidden="true">
-      <div class="bg-grid"></div>
-      <div class="bg-aura bg-aura-1"></div>
-      <div class="bg-aura bg-aura-2"></div>
-      <div class="bg-noise"></div>
-    </div>
-
-    <header class="zx-header">
-      <a class="zx-brand" href="#inicio" aria-label="Zentrix - início">
-        <span class="brand-mark">
-          <img class="logo-dark" src="img/fundo-preto-256.png" alt="" width="256" height="256" decoding="async" />
-          <img class="logo-light" src="img/fundo-branco-256.png" alt="" width="256" height="256" loading="lazy" decoding="async" />
-        </span>
-        <span class="zx-brand-name">Zentrix</span>
-      </a>
-
-      <nav class="zx-nav" aria-label="Navegação principal">
+    <header class="topo">
+      <a class="logo" href="/" aria-label="Zentrix, página inicial"><svg class="m" aria-hidden="true"><use href="#m" /></svg><svg class="n" aria-hidden="true"><use href="#n" /></svg></a>
+      <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav class="nav" id="menu" aria-label="Principal">
         <a href="#servicos">Serviços</a>
-        <a href="#beneficios">Benefícios</a>
+        <a href="#aplicacoes">Aplicações</a>
         <a href="#processo">Processo</a>
-        <a href="#contato">Contato</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a class="cta-topo" href="#contato">Falar com a Zentrix</a>
       </nav>
-
-      <a class="button primary zx-header-cta" href="/contato">
-        Entrar em contato
-        <span class="btn-arrow" aria-hidden="true">→</span>
-      </a>
     </header>
 
-    <button class="theme-toggle" type="button" aria-label="Alternar tema" aria-pressed="false">
-      <span class="theme-icon" aria-hidden="true"></span>
-    </button>
+    <main id="conteudo">
+      <section class="hero" aria-label="Apresentação">
+        <div class="corpo">
+          <div class="txt">
+            <div>
+              <h1>Estratégia e engenharia para conectar toda a sua empresa.</h1>
+              <p class="lead">Projetamos sistemas personalizados que unem pessoas, processos e dados em uma base que evolui com o negócio.</p>
+              <div class="acoes">
+                <a class="b1" href="#contato">Conversar sobre um projeto</a>
+                <a class="b2" href="#servicos">Conhecer os serviços</a>
+              </div>
+            </div>
+            <div class="cam" role="group" aria-label="Camadas da solução"><button type="button" aria-pressed="false" data-p="4" style="--k:#e4481c">Sites e portais<span><i>A presença digital que seu cliente vê e usa.</i></span></button><button type="button" aria-pressed="true" data-p="3" style="--k:#c6d0d5">Sistemas personalizados<span><i>Gestão, controle e indicadores no formato da sua operação.</i></span></button><button type="button" aria-pressed="false" data-p="2" style="--k:#8d9ba3">Automações<span><i>Etapas que avançam sozinhas, com regras que você define.</i></span></button><button type="button" aria-pressed="false" data-p="1" style="--k:#1a272f">Integrações e dados<span><i>As ferramentas da empresa trocando informação entre si.</i></span></button></div>
+          </div>
+          <div class="cena" id="cena" role="img" aria-label="Ilustração de quatro camadas empilhadas: integrações e dados, automações, sistema e site"><div class="iso">
+<div class="pl p1" data-p="1"><div class="f sm"></div><div class="f t"><div class="bd"><b>ERP</b><b class="z"><svg><use href="#m"/></svg></b><b>Loja</b><b>Estoque</b><b>Fiscal</b><b>CRM</b><b>Banco</b><b>Logística</b><b>BI</b></div></div><div class="f fr">Integrações e dados</div><div class="f dr"></div></div>
+<div class="pl p2" data-p="2"><div class="f sm"></div><div class="f t"><div class="au"><svg viewBox="0 0 496 368"><path d="M120 60v110h120M330 170h80V80M330 170h60v130M200 190v120"/></svg><b style="left:40px;top:34px">Venda aprovada</b><b class="k" style="left:190px;top:150px">Regra de negócio</b><b style="left:345px;top:50px">Emitir nota</b><b style="left:330px;top:285px">Avisar cliente</b><b style="left:120px;top:295px">Repor estoque</b></div></div><div class="f fr">Automações</div><div class="f dr"></div></div>
+<div class="pl p3" data-p="3"><div class="f sm"></div><div class="f t"><div class="si"><aside><i></i><i></i><i></i><i></i><i></i><i></i></aside><div><div class="h">Indicadores da operação</div><div class="br"><i style="--a:34%"></i><i style="--a:46%"></i><i style="--a:40%"></i><i style="--a:55%"></i><i style="--a:49%"></i><i style="--a:62%"></i><i style="--a:70%"></i><i style="--a:64%"></i><i style="--a:82%"></i><i style="--a:94%"></i></div><p><span>Pedidos em andamento</span><b>128</b></p><p><span>Entregas no prazo</span><b>94%</b></p><p><span>Projetos ativos</span><b>17</b></p></div></div></div><div class="f fr">Sistema personalizado</div><div class="f dr"></div></div>
+<div class="pl p4" data-p="4"><div class="f sm"></div><div class="f t"><div class="we"><div class="mn"><svg><use href="#m"/></svg><span>Produtos</span><span>Portal</span><span>Contato</span></div><div><div class="h">Tudo em um só portal</div><em>Acessar portal</em></div><figure></figure></div></div><div class="f fr">Site e portal</div><div class="f dr"></div></div>
+</div></div>
+          <p class="nota">Ilustração com dados fictícios</p>
+        </div>
+      </section>
 
-    <main id="inicio">
-      <!-- ===================== HERO ===================== -->
-      <section class="zx-hero">
-        <div class="zx-hero-inner">
-          <span class="status-chip">
-            <span class="status-dot" aria-hidden="true"></span>
-            Soluções Digitais Escaláveis
-          </span>
-          <p class="eyebrow">Desenvolvimento de software para negócios em movimento</p>
-          <h1 class="zx-title">
-            Sistemas sob medida para empresas que querem <span class="grad">crescer</span>.
-          </h1>
-          <p class="zx-lead">
-            A Zentrix cria sistemas web, automações e soluções digitais pensadas para a realidade da sua operação, seja na sua cidade, em outra região ou atendendo clientes em todo o Brasil.
-          </p>
-          <div class="zx-cta-row">
-            <a class="button primary" href="/contato">
-              Entrar em contato
-              <span class="btn-arrow" aria-hidden="true">→</span>
-            </a>
-            <a class="button secondary" href="#contato">Ver detalhes</a>
+      <section class="servicos" id="servicos" aria-labelledby="t-servicos">
+        <div class="cabeca">
+          <h2 id="t-servicos">Quatro frentes de trabalho, uma só arquitetura.</h2>
+          <p>O projeto começa pela camada mais importante para a empresa agora. As outras se conectam a ela quando fizer sentido.</p>
+        </div>
+
+        <article class="placa sis">
+          <div class="sis-txt">
+            <h3>Sistemas personalizados</h3>
+            <p>Comercial, operação, financeiro e indicadores em uma plataforma desenhada a partir dos seus processos, com regras e acessos próprios para cada equipe.</p>
+            <ul class="itens">
+              <li>Plataformas de gestão</li>
+              <li>Painéis de indicadores</li>
+              <li>Controle por perfil de acesso</li>
+            </ul>
+          </div>
+          <div class="ui" role="img" aria-label="Ilustração de um painel de gestão com receita, propostas e aprovações">
+            <div class="ui-lado"><svg><use href="#m" /></svg><b>Visão geral</b><span>Comercial</span><span>Projetos</span><span>Financeiro</span><span>Equipe</span></div>
+            <div class="ui-corpo">
+              <div class="ui-topo"><strong>Visão geral</strong><span>Diretoria</span></div>
+              <div class="kpis">
+                <p><span>Receita no mês</span><b>R$ 482 mil</b></p>
+                <p><span>Propostas abertas</span><b>36</b></p>
+                <p><span>Projetos no prazo</span><b>21 de 23</b></p>
+              </div>
+              <div class="graf">
+                <p><b>Receita</b><span><i></i>Realizado</span><span><i class="meta"></i>Previsto</span></p>
+                <svg viewBox="0 0 600 170" preserveAspectRatio="none"><defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e4481c" stop-opacity=".22" /><stop offset="1" stop-color="#e4481c" stop-opacity="0" /></linearGradient></defs><path d="M0 42.5h600M0 85h600M0 127.5h600" stroke="#e3e8ea" /><path d="M0 142L120 120 240 98 360 78 480 56 600 34" stroke="#98a6ad" stroke-dasharray="5 5" /><path d="M0 150L120 126 240 108 360 66 480 60 600 18V170H0z" fill="url(#gr)" stroke="none" /><path d="M0 150L120 126 240 108 360 66 480 60 600 18" stroke="#e4481c" stroke-width="2.5" /></svg>
+                <div class="eixo"><span>Jul</span><span>Ago</span><span>Set</span><span>Out</span><span>Nov</span><span>Dez</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="ui-solta" aria-hidden="true"><strong>Aguardando sua aprovação</strong><p><span>Compra de equipamentos</span><b>R$ 18.400</b></p><p><span>Contrato de manutenção</span><b>R$ 6.200</b></p></div>
+        </article>
+
+        <article class="placa aut">
+          <h3>Automações</h3>
+          <p>Aprovações, avisos, documentos e cobranças avançam conforme as regras da empresa. Sua equipe entra nas decisões que pedem análise.</p>
+          <div class="diag fluxo" role="img" aria-label="Exemplo de fluxo: a proposta aceita passa por uma regra de valor, com ou sem aprovação da diretoria, e abre o projeto">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 10V36M50 36V54H25V66M50 54H75V66M25 66V80H50V92M75 66V80H50" /></svg>
+            <b style="left:50%;top:9%">Proposta aceita</b>
+            <b class="k" style="left:50%;top:36%">Acima de R$ 20 mil?</b>
+            <b style="left:25%;top:66%"><small>Sim</small>Diretoria aprova</b>
+            <b style="left:75%;top:66%"><small>Não</small>Segue direto</b>
+            <b class="fim" style="left:50%;top:92%">Projeto aberto</b>
+          </div>
+        </article>
+
+        <article class="placa int">
+          <h3>Integrações e dados</h3>
+          <p>ERP, loja virtual, pagamentos, logística e CRM trocam informações de forma organizada, e os dados chegam prontos a quem decide.</p>
+          <div class="diag rede" role="img" aria-label="Ilustração de seis ferramentas ligadas a uma base central">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 50L18 14M50 50L82 14M50 50L14 50M50 50L86 50M50 50L18 86M50 50L82 86" /></svg>
+            <span class="nucleo"><svg><use href="#m" /></svg></span>
+            <b style="left:18%;top:14%">ERP</b><b style="left:82%;top:14%">Loja</b><b style="left:14%;top:50%">CRM</b><b style="left:86%;top:50%">Banco</b><b style="left:18%;top:86%">Logística</b><b style="left:82%;top:86%">Fiscal</b>
+          </div>
+        </article>
+
+        <article class="placa web">
+          <div class="web-txt">
+            <h3>Sites e portais</h3>
+            <p>Sites institucionais, páginas comerciais e portais do cliente, rápidos no celular e ligados ao restante da operação.</p>
+          </div>
+          <div class="web-cena" role="img" aria-label="Ilustração do site de uma empresa fictícia e do portal do cliente no celular">
+            <div class="nav-web">
+              <div class="site-topo"><b>Casa Norte</b><span>Projetos</span><span>Estúdio</span><span>Contato</span></div>
+              <div class="site-hero"><strong>Arquitetura para viver bem o cerrado</strong><em>Ver projetos</em></div>
+            </div>
+            <div class="fone"><b>Sua obra</b><span class="fase">Fase 3 de 5</span><i class="barra"><i></i></i><p>Projeto executivo<span>Concluído</span></p><p>Fundação<span>Concluído</span></p><p>Estrutura<span>Em andamento</span></p><em>Ver documentos</em></div>
+          </div>
+        </article>
+        <p class="nota-sec">Telas ilustrativas, com empresas e dados fictícios.</p>
+      </section>
+
+      <section class="apps" id="aplicacoes" aria-labelledby="t-aplicacoes">
+        <div class="cabeca">
+          <h2 id="t-aplicacoes">Cada negócio pede um sistema diferente.</h2>
+          <p>Explore quatro demonstrações e use os botões dentro das telas. Todos os dados são fictícios.</p>
+        </div>
+        <div class="apps-grade" data-abas>
+          <div class="abas" role="group" aria-label="Setor">
+            <button type="button" id="aba-1" aria-controls="painel-1"><b>Distribuição</b><span>Estoque e compras</span></button>
+            <button type="button" id="aba-2" aria-controls="painel-2"><b>Assistência técnica</b><span>Ordens de serviço</span></button>
+            <button type="button" id="aba-3" aria-controls="painel-3"><b>Clínicas</b><span>Agenda da equipe</span></button>
+            <button type="button" id="aba-4" aria-controls="painel-4"><b>Indústria</b><span>Plano de produção</span></button>
+          </div>
+          <div class="placa janela">
+            <div class="painel" id="painel-1">
+              <div class="jan-topo"><h3>Estoque</h3><p><b data-compra>0</b> <span data-compra-rotulo>itens na lista de compra</span></p></div>
+              <table class="est">
+                <thead><tr><th scope="col">Produto</th><th scope="col" class="so-g">Nível</th><th scope="col">Saldo</th><th scope="col">Compra</th></tr></thead>
+                <tbody>
+                  <tr class="baixo"><td>Cabo flexível 2,5 mm<small>Mínimo de 40 rolos</small></td><td class="so-g"><i class="nivel" style="--n:22%"></i></td><td>18</td><td><button type="button" data-repor>Repor<span class="vo"> cabo flexível</span></button></td></tr>
+                  <tr class="baixo"><td>Disjuntor bipolar 32 A<small>Mínimo de 60 peças</small></td><td class="so-g"><i class="nivel" style="--n:31%"></i></td><td>37</td><td><button type="button" data-repor>Repor<span class="vo"> disjuntor bipolar</span></button></td></tr>
+                  <tr><td>Luminária LED 24 W<small>Mínimo de 30 peças</small></td><td class="so-g"><i class="nivel" style="--n:68%"></i></td><td>112</td><td>Em dia</td></tr>
+                  <tr><td>Quadro de distribuição<small>Mínimo de 10 peças</small></td><td class="so-g"><i class="nivel" style="--n:54%"></i></td><td>26</td><td>Em dia</td></tr>
+                  <tr><td>Eletroduto 3/4<small>Mínimo de 80 barras</small></td><td class="so-g"><i class="nivel" style="--n:87%"></i></td><td>340</td><td>Em dia</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="painel" id="painel-2">
+              <div class="jan-topo"><h3>Ordens de serviço</h3><p role="status" data-kanban-aviso>Avance uma ordem para mudar de etapa</p></div>
+              <div class="kanban">
+                <div class="col"><h4>Diagnóstico</h4><div class="cartoes"><div class="cartao"><b>Impressora térmica</b><span>OS 318, Lia</span><button type="button" data-avancar>Avançar</button></div><div class="cartao"><b>Notebook corporativo</b><span>OS 321, Davi</span><button type="button" data-avancar>Avançar</button></div></div></div>
+                <div class="col"><h4>Em reparo</h4><div class="cartoes"><div class="cartao"><b>Servidor de arquivos</b><span>OS 309, Davi</span><button type="button" data-avancar>Avançar</button></div></div></div>
+                <div class="col"><h4>Pronto</h4><div class="cartoes"><div class="cartao"><b>Monitor de 27 pol.</b><span>OS 304, Lia</span></div></div></div>
+              </div>
+            </div>
+
+            <div class="painel" id="painel-3">
+              <div class="jan-topo"><h3>Terça, 14</h3><p><b data-pendentes>2</b> <span data-pendentes-rotulo>horários a confirmar</span></p></div>
+              <div class="agenda">
+                <div class="horas" aria-hidden="true"><span>08h</span><span>09h</span><span>10h</span><span>11h</span></div>
+                <div class="dia"><h4>Dra. Helena</h4><div class="faixa-h"><div class="con" style="--i:1;--d:2">Renata D.<span>08:00</span></div><div class="con pend" style="--i:3;--d:3">Paulo N.<span>09:00</span><button type="button" data-confirmar>Confirmar<span class="vo"> Paulo N.</span></button></div><div class="con" style="--i:7;--d:2">Iara C.<span>11:00</span></div></div></div>
+                <div class="dia"><h4>Dr. Caio</h4><div class="faixa-h"><div class="con pend" style="--i:2;--d:3">Bruno L.<span>08:30</span><button type="button" data-confirmar>Confirmar<span class="vo"> Bruno L.</span></button></div><div class="con" style="--i:6;--d:2">Sônia M.<span>10:30</span></div></div></div>
+                <div class="dia so-g"><h4>Dra. Lívia</h4><div class="faixa-h"><div class="con" style="--i:1;--d:3">Tiago R.<span>08:00</span></div><div class="con" style="--i:5;--d:3">Alice P.<span>10:00</span></div></div></div>
+              </div>
+            </div>
+
+            <div class="painel" id="painel-4">
+              <div class="jan-topo"><h3>Produção da semana</h3><p>Selecione uma ordem</p></div>
+              <div class="gantt">
+                <div class="g-dias" aria-hidden="true"><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span></div>
+                <div class="g-linha"><button type="button" aria-pressed="true" style="--i:1;--d:2;--k:#1a272f;--kt:#fff" data-ordem="Estrutura metálica: corte concluído e solda em andamento. Entrega na terça.">Estrutura metálica</button></div>
+                <div class="g-linha"><button type="button" aria-pressed="false" style="--i:2;--d:3;--k:#c93a12;--kt:#fff" data-ordem="Painel elétrico: aguarda disjuntores do estoque para começar a montagem.">Painel elétrico</button></div>
+                <div class="g-linha"><button type="button" aria-pressed="false" style="--i:3;--d:2;--k:#b4c0c6;--kt:#1a272f" data-ordem="Bancada em inox: material separado e projeto aprovado pelo cliente.">Bancada em inox</button></div>
+                <div class="g-linha"><button type="button" aria-pressed="false" style="--i:4;--d:2;--k:#52636c;--kt:#fff" data-ordem="Guarda-corpo: medição conferida e pintura prevista para sexta.">Guarda-corpo</button></div>
+                <p class="g-det" role="status" data-ordem-det>Estrutura metálica: corte concluído e solda em andamento. Entrega na terça.</p>
+              </div>
+            </div>
           </div>
         </div>
+      </section>
 
-        <div class="zx-showcase">
-          <article class="zx-tile zx-tile--chart reveal">
-            <div class="zx-tile-head">
-              <span>Otimização de Recursos</span>
-              <strong>Maior Margem</strong>
-            </div>
-            <div class="growth-chart" aria-hidden="true">
-              <span class="chart-grid"></span>
-              <svg viewBox="0 0 320 160" role="img" focusable="false">
-                <path class="productivity-line" d="M18 126 C76 118, 108 93, 154 78 C204 62, 250 40, 304 24" />
-                <path class="cost-line" d="M18 36 C72 48, 112 68, 154 80 C206 96, 250 116, 304 132" />
-                <circle class="chart-dot productivity-dot" cx="304" cy="24" r="5" />
-                <circle class="chart-dot cost-dot" cx="304" cy="132" r="5" />
-              </svg>
-              <span class="chart-label label-productivity">Produtividade</span>
-              <span class="chart-label label-cost">Custos/Retrabalho</span>
-            </div>
-            <div class="zx-tile-metrics">
-              <span><strong>Menos</strong> gargalos operacionais</span>
-              <span><strong>Mais</strong> foco no que importa</span>
-            </div>
-          </article>
+      <section class="processo" id="processo" aria-labelledby="t-processo">
+        <div class="palco3d"><svg class="z-fixo" aria-hidden="true"><use href="#m" /></svg><canvas data-escultura="rolagem" aria-hidden="true"></canvas></div>
+        <div class="proc-txt">
+          <h2 id="t-processo">As peças se encaixam ao longo do projeto.</h2>
+          <ol>
+            <li><h3>Diagnóstico</h3><p>Estudamos objetivos, processos e ferramentas atuais. Dessa leitura sai o que deve ser resolvido primeiro.</p></li>
+            <li><h3>Arquitetura</h3><p>Definimos escopo, telas, integrações e prazos. Você aprova o caminho antes do desenvolvimento.</p></li>
+            <li><h3>Desenvolvimento</h3><p>O sistema é construído em partes, com versões para sua equipe ver, testar e comentar.</p></li>
+            <li><h3>Evolução</h3><p>Com o sistema em operação, novas funções e integrações acompanham as mudanças da empresa.</p></li>
+          </ol>
+        </div>
+      </section>
 
-          <div class="zx-showcase-side">
-            <article class="zx-stat reveal">
-              <span class="zx-stat-no">01</span>
-              <span class="zx-stat-ic" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 3v3m0 12v3M5 12H2m20 0h-3M5.6 5.6 7.7 7.7m8.6 8.6 2.1 2.1m0-13-2.1 2.1M7.7 16.3l-2.1 2.1" />
-                  <circle cx="12" cy="12" r="3.2" />
-                </svg>
-              </span>
-              <strong>Menos tarefas manuais</strong>
-            </article>
-            <article class="zx-stat reveal">
-              <span class="zx-stat-no">02</span>
-              <span class="zx-stat-ic" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M3 12a9 9 0 1 0 9-9" />
-                  <path d="M12 7v5l3 2" />
-                </svg>
-              </span>
-              <strong>Mais controle da operação</strong>
-            </article>
-            <article class="zx-stat reveal">
-              <span class="zx-stat-no">03</span>
-              <span class="zx-stat-ic" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 19V5m0 14h16M8 16l3.5-4 3 2.5L20 8" />
-                </svg>
-              </span>
-              <strong>Decisões com dados</strong>
-            </article>
+      <section class="caminhos" aria-labelledby="t-caminhos">
+        <div class="cabeca">
+          <h2 id="t-caminhos">Investir em tecnologia também é escolher o que construir.</h2>
+          <p>O diagnóstico compara três caminhos, que podem ser combinados no mesmo projeto.</p>
+        </div>
+        <div class="vias">
+          <div><div class="pilha" aria-hidden="true"><svg class="l1"><use href="#lam" /></svg></div><h3>Adotar o que existe</h3><p>Para processos comuns no mercado, bem atendidos por uma ferramenta pronta.</p></div>
+          <div><div class="pilha" aria-hidden="true"><svg class="l1"><use href="#lam" /></svg><svg class="l2"><use href="#lam" /></svg></div><h3>Integrar as ferramentas</h3><p>Para sistemas que funcionam bem separados e renderiam mais trabalhando juntos.</p></div>
+          <div><div class="pilha" aria-hidden="true"><svg class="l1"><use href="#lam" /></svg><svg class="l2"><use href="#lam" /></svg><svg class="l3"><use href="#lam" /></svg><svg class="l4"><use href="#lam" /></svg></div><h3>Construir sob medida</h3><p>Para processos que diferenciam a empresa e merecem um sistema próprio.</p></div>
+        </div>
+      </section>
+
+      <section class="duvidas" id="duvidas" aria-labelledby="t-duvidas">
+        <div><h2 id="t-duvidas">Perguntas frequentes</h2><p>Ficou outra dúvida? <a class="b2" href="#contato">Fale com a gente</a></p></div>
+        <div class="faq">
+          <details open><summary>Quanto custa um projeto?</summary><p>O valor depende do escopo: número de telas, perfis de usuário, regras e integrações. O orçamento é feito depois da primeira conversa e pode ser dividido em etapas, começando pelo que é prioridade.</p></details>
+          <details><summary>Quanto tempo leva?</summary><p>O prazo é definido junto com o escopo. Trabalhar em etapas permite colocar uma primeira parte em uso enquanto as próximas são desenvolvidas.</p></details>
+          <details><summary>Dá para manter os sistemas que já usamos?</summary><p>Em muitos casos, sim. Avaliamos se cada ferramenta permite integração e o que vale manter, conectar ou substituir.</p></details>
+          <details><summary>Como nossa equipe participa?</summary><p>Quem conhece a operação participa do diagnóstico e testa as versões durante o desenvolvimento. Assim, os ajustes acontecem antes de o sistema entrar na rotina.</p></details>
+          <details><summary>Como ficam código, hospedagem e suporte?</summary><p>Esses pontos são tratados junto com o escopo e registrados na proposta, para que as responsabilidades estejam claras antes do início.</p></details>
+          <details><summary>Precisamos chegar com tudo definido?</summary><p>Não. Basta contar o objetivo ou o desafio atual. Transformar isso em um projeto faz parte do diagnóstico.</p></details>
+        </div>
+      </section>
+
+      <section class="contato" id="contato" aria-labelledby="t-contato">
+        <div class="cont-txt">
+          <h2 id="t-contato">Vamos conversar sobre o próximo projeto da sua empresa.</h2>
+          <p>Conte o que você tem em mente. A mensagem abre pronta no seu WhatsApp, e você confere antes de enviar.</p>
+          <dl>
+            <div><dt>WhatsApp</dt><dd><a href="https://wa.me/5563984150215?text=Ol%C3%A1%2C%20quero%20conversar%20sobre%20um%20projeto%20com%20a%20Zentrix." target="_blank" rel="noopener">(63) 98415-0215</a><a href="https://wa.me/5563999995997?text=Ol%C3%A1%2C%20quero%20conversar%20com%20a%20Zentrix." target="_blank" rel="noopener">(63) 99999-5997</a></dd></div>
+            <div><dt>E-mail</dt><dd><a href="mailto:zentrixdigital.dev@gmail.com?subject=Contato%20pelo%20site%20Zentrix">zentrixdigital.dev@gmail.com</a></dd></div>
+          </dl>
+        </div>
+        <!-- Sem JavaScript, o formulário ainda abre o WhatsApp com o campo "text". -->
+        <form class="placa recado" id="recado" action="https://wa.me/5563984150215" method="get" target="_blank" rel="noopener">
+          <div class="campo">
+            <label for="r-texto">O que você quer construir ou melhorar?</label>
+            <textarea id="r-texto" name="text" rows="5" required aria-describedby="r-ajuda r-erro"></textarea>
+            <p class="ajuda" id="r-ajuda">Ex.: um portal para clientes acompanharem pedidos, integrado ao nosso ERP.</p>
+            <p class="erro" id="r-erro" role="alert"></p>
           </div>
-        </div>
-      </section>
-
-      <!-- ===================== SERVIÇOS ===================== -->
-      <section class="zx-section" id="servicos">
-        <div class="zx-head reveal">
-          <p class="eyebrow">O que fazemos</p>
-          <h2>Tecnologia prática para problemas reais da empresa.</h2>
-        </div>
-
-        <div class="zx-bento">
-          <article class="zx-card zx-card--feature reveal">
-            <span class="zx-card-idx">01</span>
-            <span class="zx-card-ic" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="14" rx="2" />
-                <path d="M3 9h18M7 14h5" />
-                <circle cx="7" cy="6.5" r="0.6" fill="currentColor" />
-              </svg>
-            </span>
-            <h3>Sistemas sob medida</h3>
-            <p>Controle de clientes, vendas, estoque, produção, agendamentos, relatórios e rotinas internas em uma plataforma feita para o seu fluxo.</p>
-            <span class="zx-card-arrow" aria-hidden="true">→</span>
-          </article>
-
-          <article class="zx-card reveal">
-            <span class="zx-card-idx">02</span>
-            <span class="zx-card-ic" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="16" rx="2" />
-                <path d="M3 8h18M7 12h10M7 16h6" />
-              </svg>
-            </span>
-            <h3>Sites profissionais</h3>
-            <p>Páginas rápidas, responsivas e preparadas para SEO, com mensagem clara para transformar visitantes em oportunidades de contato.</p>
-            <span class="zx-card-arrow" aria-hidden="true">→</span>
-          </article>
-
-          <article class="zx-card reveal">
-            <span class="zx-card-idx">03</span>
-            <span class="zx-card-ic" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 3v6m0 6v6M5.2 7.2l4.2 4.2m5.2 5.2 4.2 4.2M3 12h6m6 0h6" />
-                <circle cx="12" cy="12" r="2.4" />
-              </svg>
-            </span>
-            <h3>Automações e integrações</h3>
-            <p>Reduza tarefas manuais conectando ferramentas, organizando dados e criando fluxos que economizam tempo todos os dias.</p>
-            <span class="zx-card-arrow" aria-hidden="true">→</span>
-          </article>
-        </div>
-      </section>
-
-      <!-- ===================== BENEFÍCIOS ===================== -->
-      <section class="zx-section zx-benefits" id="beneficios">
-        <div class="zx-benefits-aside reveal">
-          <p class="eyebrow">Por que investir</p>
-          <h2>Um sistema bem feito transforma rotina bagunçada em crescimento previsível.</h2>
-          <p class="zx-muted">
-            Muitos negócios começam usando planilhas, mensagens soltas e controles manuais. Isso ajuda no início, mas depois cria atrasos, erros e falta de clareza. A Zentrix organiza esses processos em sistemas simples, confiáveis e feitos para a sua realidade.
-          </p>
-          <a class="zx-textlink" href="#contato">
-            Quero entender o melhor sistema para minha empresa
-            <span aria-hidden="true">→</span>
-          </a>
-        </div>
-
-        <div class="zx-accordion" data-accordion>
-          <article class="benefit-item reveal">
-            <button class="benefit-trigger" type="button" aria-expanded="false">
-              <span class="benefit-meta">
-                <strong>Menos retrabalho</strong>
-                <small>Fluxos digitais reduzem erros e tarefas repetidas.</small>
-              </span>
-              <span class="benefit-plus" aria-hidden="true"></span>
-            </button>
-            <div class="benefit-content">
-              <p>Um sistema registra informações uma vez e reaproveita esses dados em pedidos, relatórios, alertas e etapas internas. Isso evita copiar e colar, reduz falhas humanas e libera sua equipe para vender, atender e produzir melhor.</p>
-            </div>
-          </article>
-          <article class="benefit-item reveal">
-            <button class="benefit-trigger" type="button" aria-expanded="false">
-              <span class="benefit-meta">
-                <strong>Mais controle</strong>
-                <small>Dados importantes ficam centralizados e fáceis de acompanhar.</small>
-              </span>
-              <span class="benefit-plus" aria-hidden="true"></span>
-            </button>
-            <div class="benefit-content">
-              <p>Em vez de depender de conversas perdidas, arquivos diferentes e anotações espalhadas, você passa a enxergar clientes, vendas, estoque, prazos e resultados em um só lugar. O dono acompanha o negócio com mais clareza e menos achismo.</p>
-            </div>
-          </article>
-          <article class="benefit-item reveal">
-            <button class="benefit-trigger" type="button" aria-expanded="false">
-              <span class="benefit-meta">
-                <strong>Atendimento melhor</strong>
-                <small>Clientes recebem respostas mais rápidas e processos mais organizados.</small>
-              </span>
-              <span class="benefit-plus" aria-hidden="true"></span>
-            </button>
-            <div class="benefit-content">
-              <p>Quando a empresa sabe em que etapa cada cliente está, quem é responsável e qual é o próximo passo, o atendimento fica mais profissional. Isso melhora a experiência, aumenta confiança e ajuda a fechar mais oportunidades.</p>
-            </div>
-          </article>
-          <article class="benefit-item reveal">
-            <button class="benefit-trigger" type="button" aria-expanded="false">
-              <span class="benefit-meta">
-                <strong>Crescimento com estrutura</strong>
-                <small>A tecnologia acompanha novas demandas sem travar a operação.</small>
-              </span>
-              <span class="benefit-plus" aria-hidden="true"></span>
-            </button>
-            <div class="benefit-content">
-              <p>Um sistema sob medida nasce com o que sua empresa precisa agora, mas pode evoluir com novas telas, automações, integrações e relatórios. Assim, o crescimento deixa de depender de improviso e passa a ter base.</p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- ===================== PROCESSO ===================== -->
-      <section class="zx-section" id="processo">
-        <div class="zx-head reveal">
-          <p class="eyebrow">Como trabalhamos</p>
-          <h2>Da conversa inicial ao sistema rodando.</h2>
-        </div>
-
-        <ol class="zx-timeline">
-          <li class="zx-step reveal">
-            <span class="zx-step-no">1</span>
-            <h3>Entendimento</h3>
-            <p>Mapeamos o problema, os objetivos do negócio e o que precisa melhorar na rotina.</p>
-          </li>
-          <li class="zx-step reveal">
-            <span class="zx-step-no">2</span>
-            <h3>Planejamento</h3>
-            <p>Definimos funcionalidades, prioridades, prazos e a melhor forma de entregar valor.</p>
-          </li>
-          <li class="zx-step reveal">
-            <span class="zx-step-no">3</span>
-            <h3>Construção</h3>
-            <p>Desenvolvemos a solução com acompanhamento próximo e ajustes durante o caminho.</p>
-          </li>
-          <li class="zx-step reveal">
-            <span class="zx-step-no">4</span>
-            <h3>Evolução</h3>
-            <p>Depois da entrega, o sistema pode crescer com novas integrações, telas e automações.</p>
-          </li>
-        </ol>
-      </section>
-
-      <!-- ===================== CONTATO ===================== -->
-      <section class="zx-section" id="contato">
-        <div class="zx-contact reveal">
-          <div class="zx-contact-glow" aria-hidden="true"></div>
-          <p class="eyebrow">Vamos conversar?</p>
-          <h2>Conte o que você quer melhorar no seu negócio.</h2>
-          <p class="zx-muted">
-            Se você tem uma ideia, uma dor operacional ou uma rotina que precisa sair da planilha, chame a Zentrix. A primeira conversa ajuda a enxergar o caminho mais simples para começar.
-          </p>
-          <div class="zx-cta-row">
-            <a class="button primary" href="/contato">
-              Entrar em contato
-              <span class="btn-arrow" aria-hidden="true">→</span>
-            </a>
-            <a class="button secondary" href="mailto:zentrixdigital.dev@gmail.com?subject=Contato%20pelo%20site%20Zentrix">
-              zentrixdigital.dev@gmail.com
-            </a>
+          <div class="dupla">
+            <div class="campo"><label for="r-nome">Seu nome <span>(opcional)</span></label><input id="r-nome" type="text" autocomplete="name" /></div>
+            <div class="campo"><label for="r-empresa">Empresa <span>(opcional)</span></label><input id="r-empresa" type="text" autocomplete="organization" /></div>
           </div>
-        </div>
+          <div class="acoes">
+            <button class="b1" type="submit">Abrir no WhatsApp</button>
+            <button class="b2" type="button" id="r-email">Enviar por e-mail</button>
+          </div>
+        </form>
       </section>
     </main>
 
-    <footer class="zx-footer">
-      <div class="zx-footer-top">
-        <a class="zx-brand" href="#inicio" aria-label="Zentrix - início">
-          <span class="brand-mark">
-            <img class="logo-dark" src="img/fundo-preto-256.png" alt="" width="256" height="256" loading="lazy" decoding="async" />
-            <img class="logo-light" src="img/fundo-branco-256.png" alt="" width="256" height="256" loading="lazy" decoding="async" />
-          </span>
-          <span class="zx-brand-name">Zentrix</span>
-        </a>
-        <nav class="zx-foot-nav" aria-label="Navegação do rodapé">
-          <a href="#servicos">Serviços</a>
-          <a href="#beneficios">Benefícios</a>
-          <a href="#contato">Contato</a>
-        </nav>
-      </div>
-      <div class="zx-footer-bottom">
-        <span class="zx-foot-mark" aria-hidden="true">// zentrix</span>
-        <span>© <span id="year"></span> Zentrix. Todos os direitos reservados.</span>
-      </div>
+    <footer class="rodape">
+      <a class="logo" href="/" aria-label="Zentrix, página inicial"><svg class="m" aria-hidden="true"><use href="#m" /></svg><svg class="n" aria-hidden="true"><use href="#n" /></svg></a>
+      <p>Sistemas personalizados, automações, integrações, sites e portais.</p>
+      <nav aria-label="Rodapé"><a href="#servicos">Serviços</a><a href="#aplicacoes">Aplicações</a><a href="#processo">Processo</a><a href="/contato">Canais de contato</a></nav>
+      <p class="direitos">© <span data-ano>2026</span> Zentrix Digital</p>
     </footer>
-
-    <script src="script.js"></script>
   </body>
 </html>
