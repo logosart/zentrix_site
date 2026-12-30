@@ -9,6 +9,7 @@
   iniciarMenu();
   iniciarCamadas();
   iniciarDemos();
+  iniciarProcesso();
   iniciarAbas();
   iniciarRecado();
 
@@ -69,6 +70,37 @@
     let mexeu = false;
     botoes.forEach((b) => b.addEventListener("click", () => (mexeu = true)));
     setTimeout(() => mexeu || escolher(3), 450);
+  }
+
+  // Processo: acende os passos e aproxima as peças do logo conforme a rolagem.
+  function iniciarProcesso() {
+    const secao = $("#processo");
+    if (!secao) return;
+    const z = $(".z3d", secao);
+    const passos = $$("li", secao);
+    const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let pedido = 0;
+
+    function atualizar() {
+      pedido = 0;
+      const topos = passos.map((p) => p.getBoundingClientRect().top);
+      const inicio = topos[0];
+      const fim = topos[topos.length - 1];
+      const k = Math.min(1, Math.max(0, (innerHeight * 0.62 - inicio) / (fim - inicio)));
+      if (!calmo) z.style.setProperty("--a", (1 - k).toFixed(3));
+      passos.forEach((p, i) => p.classList.toggle("on", topos[i] < innerHeight * 0.65));
+    }
+    const pedir = () => (pedido = pedido || requestAnimationFrame(atualizar));
+
+    // Fora da tela, nada é calculado.
+    new IntersectionObserver((e) => {
+      const visivel = e[e.length - 1].isIntersecting;
+      if (visivel) {
+        addEventListener("scroll", pedir, { passive: true });
+        pedir();
+      } else removeEventListener("scroll", pedir);
+    }, { rootMargin: "100px" }).observe(secao);
+    atualizar();
   }
 
   // Demonstrações por setor: tudo acontece no navegador, com dados fictícios.

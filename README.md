@@ -8,8 +8,8 @@ Site estático (HTML, CSS e JavaScript, sem build nem dependências) publicado e
 - `contato/index.html`: página curta de canais, em `/contato`, para usar em bio e cartão.
 - `styles.css`: estilos das duas páginas. As cores gerais ficam em `:root`; as de cada camada (integrações, automações, sistemas, sites) ficam em `.p1` a `.p4`.
 - `script.js`: menu do celular, camadas da abertura, demonstrações por setor e formulário.
-- `escultura.js`: logo em 3D da seção Processo e da página de contato (WebGL2). Onde não houver suporte, aparece o logo em SVG.
 - `fonts/`: fonte Funnel Display (licença OFL) hospedada no próprio site.
+- `img/z-*.webp`: as três peças do logo em aço (seção Processo e página de contato), já renderizadas em imagem.
 - `img/`: logos e a imagem de compartilhamento (`og.jpg`).
 - `robots.txt` e `sitemap.xml`: indexação.
 

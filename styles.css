@@ -31,7 +31,7 @@ h3{font-size:clamp(1.5rem,1.3rem + .6vw,1.85rem);font-weight:550;line-height:1.1
 
 /* Topo */
 .logo{display:inline-flex;align-items:center;gap:.75rem;min-height:44px}.logo svg{fill:currentColor}.logo .m{width:2.1rem;height:1.7rem}.logo .n{width:7rem;height:.78rem}
-.topo{position:sticky;z-index:10;top:0;display:flex;align-items:center;gap:2rem;min-height:4.5rem;padding:.6rem var(--margem);background:#dde2e4eb;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.topo{position:sticky;z-index:10;top:0;display:flex;align-items:center;gap:2rem;min-height:4.5rem;padding:.6rem var(--margem);background:#dde2e4}
 .nav{display:flex;flex:1;align-items:center;gap:1.9rem;margin-left:2rem}.nav a:not(.cta-topo){padding:.6rem 0}.nav a:not(.cta-topo):hover{color:#b03210}
 .nav .cta-topo{margin-left:auto;padding:.65rem 1.15rem;border-radius:99px;background:var(--tinta);color:#fff;font-weight:500}.nav .cta-topo:hover{background:#34505e}
 .menu-botao{display:none;margin-left:auto;min-height:44px;padding:0 1.1rem;border:0;border-radius:99px;background:var(--tinta);color:#fff;font-weight:500}
@@ -130,8 +130,12 @@ h1{font-size:clamp(2.25rem,1.6rem + 1.6vw,3.05rem);font-weight:500;line-height:1
 /* Processo: referência da direção "Monolito" */
 .processo{display:grid;background:#0f171c;color:#f1f4f6}.processo>*{grid-area:1/1}
 .palco3d{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(55rem 40rem at 70% 50%,#2c3b44 0,#162026 48%,transparent 78%)}
-.palco3d canvas{position:absolute;inset:0;width:100%;height:100%;--cx:.71;--cy:.49;--s:.2}
-.z-fixo{position:absolute;left:71%;top:50%;width:min(38vw,34rem);height:min(30vw,27rem);transform:translate(-50%,-50%);fill:#9fb0b9}.com3d .z-fixo{display:none}
+/* Três imagens já renderizadas; só "transform" muda, com --a de 0 (encaixado) a 1 (separado) */
+.z3d{--a:0;position:absolute;left:71%;top:50%;width:min(40vw,72vh);aspect-ratio:1;transform:translate(-50%,-50%)}
+.z3d img{position:absolute;inset:0;width:100%;height:100%;will-change:transform;transform:translate3d(calc(var(--x)*var(--a)),calc(var(--y)*var(--a)),0)}
+.z-topo{--x:14%;--y:-11%}.z-barra{--x:24%;--y:5%}.z-base{--x:-11%;--y:11%}
+.rolagem img{transition:transform .25s ease-out}.carga img{animation:encaixa 1.1s var(--curva) backwards}
+@keyframes encaixa{from{transform:translate3d(var(--x),var(--y),0)}}
 .proc-txt{position:relative;max-width:calc(30rem + var(--margem));padding:clamp(6rem,18vh,11rem) 0 22vh var(--margem)}
 .processo li{position:relative;min-height:58vh;padding-left:2.6rem;transition:color .4s}.processo ol{margin-top:clamp(3rem,16vh,8rem)}.processo li:last-child{min-height:0}
 .processo li::before{content:"";position:absolute;left:0;top:.5rem;width:1.5rem;height:1rem;clip-path:polygon(35% 0,100% 0,65% 100%,0 100%);background:#6d7e88;transition:background .4s}
@@ -177,8 +181,8 @@ h1{font-size:clamp(2.25rem,1.6rem + 1.6vw,3.05rem);font-weight:500;line-height:1
   .abas{display:grid;grid-template-columns:1fr 1fr}
   .proc-txt{max-width:none;padding:0 var(--margem) 12vh}.processo{grid-template-columns:minmax(0,1fr);padding-top:4rem}.processo>.palco3d{grid-area:2/1;top:4.5rem;height:44vh;height:44svh;z-index:1;background:radial-gradient(24rem 14rem at 50% 45%,#2c3b44,#0f171c 90%)}.processo>.proc-txt{display:contents}
   .processo h2{grid-area:1/1;padding:0 var(--margem) 1rem}.processo ol{grid-area:3/1;margin:0;padding:2.5rem var(--margem) 14vh}.processo li{min-height:38vh}
-  .palco3d canvas{--cx:.5;--cy:.5;--s:.3}.z-fixo{left:50%;width:14rem;height:11rem}
-  .pg-contato main{max-width:none;padding:15.5rem var(--margem) 1rem}.pg-contato .palco3d{background:radial-gradient(24rem 15rem at 50% 12.5rem,#2c3b44,transparent)}.pg-contato .palco3d canvas{height:21rem;--cy:.6;--s:.25}.pg-contato .z-fixo{top:12.5rem}
+  .z3d{left:50%;width:min(60vw,32vh)}
+  .pg-contato main{max-width:none;padding:15.5rem var(--margem) 1rem}.pg-contato .palco3d{background:radial-gradient(24rem 15rem at 50% 12.5rem,#2c3b44,transparent)}.pg-contato .z3d{top:12.5rem;width:min(50vw,15rem)}
   .rodape{grid-template-columns:1fr}
 }
 @media(max-width:640px){

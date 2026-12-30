@@ -29,7 +29,6 @@
     <link rel="stylesheet" href="styles.css" />
     <script>document.documentElement.classList.add("js");</script>
     <script src="script.js" defer></script>
-    <script src="escultura.js" defer></script>
 
     <script type="application/ld+json">
       {
@@ -227,7 +226,13 @@
       </section>
 
       <section class="processo" id="processo" aria-labelledby="t-processo">
-        <div class="palco3d"><svg class="z-fixo" aria-hidden="true"><use href="#m" /></svg><canvas data-escultura="rolagem" aria-hidden="true"></canvas></div>
+        <div class="palco3d" aria-hidden="true">
+        <div class="z3d rolagem">
+          <img class="z-topo" src="/img/z-topo-1200.webp" srcset="/img/z-topo-600.webp 600w, /img/z-topo-1200.webp 1200w" sizes="(max-width: 1000px) 60vw, 40vw" width="1200" height="1200" alt="" decoding="async" loading="lazy" />
+          <img class="z-barra" src="/img/z-barra-1200.webp" srcset="/img/z-barra-600.webp 600w, /img/z-barra-1200.webp 1200w" sizes="(max-width: 1000px) 60vw, 40vw" width="1200" height="1200" alt="" decoding="async" loading="lazy" />
+          <img class="z-base" src="/img/z-base-1200.webp" srcset="/img/z-base-600.webp 600w, /img/z-base-1200.webp 1200w" sizes="(max-width: 1000px) 60vw, 40vw" width="1200" height="1200" alt="" decoding="async" loading="lazy" />
+        </div>
+      </div>
         <div class="proc-txt">
           <h2 id="t-processo">As peças se encaixam ao longo do projeto.</h2>
           <ol>
